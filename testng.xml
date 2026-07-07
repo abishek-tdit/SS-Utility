@@ -1,0 +1,49 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="MobileSuite">
+    <listeners>
+        <listener class-name="Base.ExtentTestListener"/>
+    </listeners>
+    <test name="SmartSortUtilityFlowTest">
+        <classes>
+            <!--COLLECTOR & COLLECTION CENTER ORDER COMPLETION FLOWS-->
+            <class name="Testcase.ACollectorUtilityOrderCompleteFlowTest"/>
+            <class name="Testcase.BCollectionCenterAcceptOrderFlowTest"/>
+            <class name="Testcase.CCollectorNavigateToCollectionCenterFlowTest"/>
+            <class name="Testcase.DCollectionCenterUpdateQuantityFlowTest"/>
+
+            <!--COLLECTOR CANCEL & APPROVAL-->
+<!--            <class name="Testcase.ECollectorCancellingRequestorsOrderFlowTest"/>-->
+<!--            <class name="Testcase.FCollectorSupervisorCancelApprovalFlowTest"/>-->
+
+            <!--COLLECTION CENTER DIRECT REQUESTOR REGISTRATION-->
+<!--            <class name="Testcase.GCollectionCenterDirectRequestorRegistrationFlowTest"/>-->
+<!--            <class name="Testcase.HArabicCollectionCenterDirectRequestorRegistrationFlowTest"/>-->
+
+            <!--COLLECTOR CENTER DIRECT DELIVERY ORDER COMPLETION FLOW-->
+<!--            <class name="Testcase.ICollectionCenterDirectDeliveryOrderFlowTest"/>-->
+
+            <!--ALL 3 PROFILE FLOWS-->
+<!--            <class name="Testcase.JCollectorProfileFlowTest"/>-->
+<!--            <class name="Testcase.KCollectionCenterProfileFlowTest"/>-->
+<!--            <class name="Testcase.LCollectorSupervisorProfileFlowTest"/>-->
+
+            <!--ALL 3 NOTIFICATION FLOWS-->
+<!--            <class name="Testcase.MCollectorNotificationValidationFlowTest"/>-->
+<!--            <class name="Testcase.NCollectionCenterNotificationValidationFlowTest"/>-->
+<!--            <class name="Testcase.OCollectorSupervisorNotificationValidationFlowTest"/>-->
+
+            <!--COLLECTOR SMART-BOT CHAT & RAISE TICKET FLOWS-->
+<!--            <class name="Testcase.PCollectorChatWithSupervisorFlowTest"/>-->
+<!--            <class name="Testcase.QCollectorSmartBotChatFlowTest"/>-->
+<!--            <class name="Testcase.RCollectorSmartBotRaiseTicketManagementFlowTest"/>-->
+
+            <!--COLLECTOR CENTER SMART-BOT CHAT & RAISE TICKET FLOWS-->
+<!--            <class name="Testcase.SCollectionCenterSmartBotChatFlowTest"/>-->
+<!--            <class name="Testcase.TCollectionCenterSmartBotRaiseTicketManagementFlowTest"/>-->
+
+            <!--SUPERVISOR SMART-BOT CHAT & RAISE TICKET FLOWS-->
+<!--            <class name="Testcase.USupervisorSmartBotChatFlowTest"/>-->
+<!--            <class name="Testcase.VSupervisorSmartBotRaiseTicketManagementFlowTest"/>-->
+        </classes>
+    </test>
+</suite>
