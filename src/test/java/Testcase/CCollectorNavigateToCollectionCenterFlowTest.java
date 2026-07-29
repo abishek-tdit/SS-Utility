@@ -1,6 +1,7 @@
 package Testcase;
 
 import Base.BaseClassMobile;
+import Base.ExtentTestListener;
 import com.AndroidTest.CCollectorNavigateToCollectionCenterFlow.ALoginPage;
 import com.AndroidTest.CCollectorNavigateToCollectionCenterFlow.BCollectorNavigateToCollectionCenterDOPage;
 import com.AndroidTest.CCollectorNavigateToCollectionCenterFlow.CLogoutPage;
@@ -9,23 +10,24 @@ import org.testng.annotations.Test;
 public class CCollectorNavigateToCollectionCenterFlowTest extends BaseClassMobile {
 
     @Test(priority = 3)
-    public void ALoginPage() throws Exception {
+    public void collectorNavigateToCollectionCenterTest() throws Exception {
 
-        //.Charelsi Collector : 0578907890
+        //Rahul  : 0500055447
+        //TDIT   : 0500000654
 
-        // Login
+        // Login:
         ALoginPage loginPage = new ALoginPage();
-        loginPage.login("0578907890",
+        loginPage.login("0500055447",
                         "Admin@194");
 
-        //Collector Navigate To Collection Center
+        //Collector Navigate To Collection Center:
         BCollectorNavigateToCollectionCenterDOPage doPage = new BCollectorNavigateToCollectionCenterDOPage();
         doPage.openAcceptedDeliveryOrders();
 
-        //Logout
+        //Logout:
         CLogoutPage logoutPage = new CLogoutPage(driver);
         logoutPage.clearStorage();
 
-        System.out.println("Collection Center Login Flow Completed");
+        ExtentTestListener.logStep("Collector  Navigate 3rd  Flow Completed Successfully");
     }
 }

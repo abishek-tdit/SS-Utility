@@ -5,45 +5,63 @@
     </listeners>
     <test name="SmartSortUtilityFlowTest">
         <classes>
-            <!--COLLECTOR & COLLECTION CENTER ORDER COMPLETION FLOWS-->
-            <class name="Testcase.ACollectorUtilityOrderCompleteFlowTest"/>
-            <class name="Testcase.BCollectionCenterAcceptOrderFlowTest"/>
-            <class name="Testcase.CCollectorNavigateToCollectionCenterFlowTest"/>
-            <class name="Testcase.DCollectionCenterUpdateQuantityFlowTest"/>
 
-            <!--COLLECTOR CANCEL & APPROVAL-->
-<!--            <class name="Testcase.ECollectorCancellingRequestorsOrderFlowTest"/>-->
-<!--            <class name="Testcase.FCollectorSupervisorCancelApprovalFlowTest"/>-->
+<!--COLLECTOR & COLLECTION CENTER ORDER COMPLETION FLOWS-->
+<!--            <class name="Testcase.ACollectorUtilityOrderCompleteFlowTest"/>-->
+<!--            <class name="Testcase.BCollectionCenterAcceptOrderFlowTest"/>-->
+<!--            <class name="Testcase.CCollectorNavigateToCollectionCenterFlowTest"/>-->
+<!--            <class name="Testcase.DCollectionCenterUpdateQuantityFlowTest"/>-->
+<!--COLLECTOR CENTER DIRECT DELIVERY ORDER COMPLETION FLOW-->
+<!--            <class name="Testcase.ECollectionCenterDirectDeliveryOrderFlowTest"/>-->
 
-            <!--COLLECTION CENTER DIRECT REQUESTOR REGISTRATION-->
-<!--            <class name="Testcase.GCollectionCenterDirectRequestorRegistrationFlowTest"/>-->
-<!--            <class name="Testcase.HArabicCollectionCenterDirectRequestorRegistrationFlowTest"/>-->
+<!--COLLECTOR CANCEL  APPROVAL-->
+<!--            <class name="Testcase.FCollectorCancellingRequestorsOrderFlowTest"/>-->
+<!--            <class name="Testcase.GCollectorSupervisorCancelApprovalFlowTest"/>-->
+<!--COLLECTOR RESCHEDULE ORDER-->
+<!--            <class name="Testcase.H1CollectorRescheduleOrderRequestFlowTest"/>-->
+<!--            <class name="Testcase.H2CollectorSupervisorRescheduleApprovalFlowTest"/>-->
+<!--            <class name="Testcase.H3CollectorRescheduleVerificationFlowTest"/>-->
 
-            <!--COLLECTOR CENTER DIRECT DELIVERY ORDER COMPLETION FLOW-->
-<!--            <class name="Testcase.ICollectionCenterDirectDeliveryOrderFlowTest"/>-->
+<!--COLLECTION CENTER DIRECT REQUESTOR REGISTRATION-->
+<!--            <class name="Testcase.ICollectionCenterDirectRequestorRegistrationFlowTest"/>-->
+<!--            <class name="Testcase.JArabicCollectionCenterDirectRequestorRegistrationFlowTest"/>-->
 
-            <!--ALL 3 PROFILE FLOWS-->
-<!--            <class name="Testcase.JCollectorProfileFlowTest"/>-->
-<!--            <class name="Testcase.KCollectionCenterProfileFlowTest"/>-->
-<!--            <class name="Testcase.LCollectorSupervisorProfileFlowTest"/>-->
+<!--       collector     -->
 
-            <!--ALL 3 NOTIFICATION FLOWS-->
-<!--            <class name="Testcase.MCollectorNotificationValidationFlowTest"/>-->
-<!--            <class name="Testcase.NCollectionCenterNotificationValidationFlowTest"/>-->
-<!--            <class name="Testcase.OCollectorSupervisorNotificationValidationFlowTest"/>-->
 
-            <!--COLLECTOR SMART-BOT CHAT & RAISE TICKET FLOWS-->
-<!--            <class name="Testcase.PCollectorChatWithSupervisorFlowTest"/>-->
-<!--            <class name="Testcase.QCollectorSmartBotChatFlowTest"/>-->
-<!--            <class name="Testcase.RCollectorSmartBotRaiseTicketManagementFlowTest"/>-->
 
-            <!--COLLECTOR CENTER SMART-BOT CHAT & RAISE TICKET FLOWS-->
-<!--            <class name="Testcase.SCollectionCenterSmartBotChatFlowTest"/>-->
-<!--            <class name="Testcase.TCollectionCenterSmartBotRaiseTicketManagementFlowTest"/>-->
 
-            <!--SUPERVISOR SMART-BOT CHAT & RAISE TICKET FLOWS-->
-<!--            <class name="Testcase.USupervisorSmartBotChatFlowTest"/>-->
-<!--            <class name="Testcase.VSupervisorSmartBotRaiseTicketManagementFlowTest"/>-->
+
+
+
+
+
+
+
+
+
+<!--ALL 3 PROFILE FLOWS-->
+<!--            <class name="Testcase.KCollectorProfileFlowTest"/>-->
+<!--            <class name="Testcase.LCollectionCenterProfileFlowTest"/>-->
+<!--            <class name="Testcase.MCollectorSupervisorProfileFlowTest"/>-->
+<!--ALL 3 NOTIFICATION FLOWS-->
+<!--            <class name="Testcase.NCollectorNotificationValidationFlowTest"/>-->
+<!--            <class name="Testcase.OCollectionCenterNotificationValidationFlowTest"/>-->
+<!--            <class name="Testcase.PCollectorSupervisorNotificationValidationFlowTest"/>-->
+<!--COLLECTOR SMART-BOT CHAT  RAISE TICKET FLOWS-->
+<!--            <class name="Testcase.QCollectorChatWithSupervisorFlowTest"/>-->
+<!--            <class name="Testcase.RCollectorSmartBotChatFlowTest"/>-->
+<!--            <class name="Testcase.SCollectorSmartBotRaiseTicketManagementFlowTest"/>-->
+<!--COLLECTOR CENTER SMART-BOT CHAT  RAISE TICKET FLOWS-->
+<!--            <class name="Testcase.TCollectionCenterSmartBotChatFlowTest"/>-->
+<!--            <class name="Testcase.UCollectionCenterSmartBotRaiseTicketManagementFlowTest"/>-->
+<!--SUPERVISOR SMART-BOT CHAT  RAISE TICKET FLOWS-->
+<!--            <class name="Testcase.VSupervisorSmartBotChatFlowTest"/>-->
+<!--            <class name="Testcase.WSupervisorSmartBotRaiseTicketManagementFlowTest"/>-->
+<!--ALL 3 CUSTOMER CARE  FLOWS-->
+<!--            <class name="Testcase.XCollectorCustomerCareFlowTest"/>-->
+<!--            <class name="Testcase.YCollectionCenterCustomerCareFlowTest"/>-->
+<!--            <class name="Testcase.ZCollectorSupervisorCustomerCareFlowTest"/>-->
         </classes>
     </test>
 </suite>

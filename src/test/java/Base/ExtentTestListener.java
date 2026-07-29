@@ -35,9 +35,9 @@ public class ExtentTestListener extends BaseClassMobile implements ITestListener
         String screenshotPath = takeScreenshot(result.getMethod().getMethodName());
 
         try {
-
             test.get().addScreenCaptureFromPath(screenshotPath);
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             test.get().fail("Screenshot attach failed");
         }
 
@@ -56,6 +56,17 @@ public class ExtentTestListener extends BaseClassMobile implements ITestListener
     }
 
     public static ExtentTest getTest() {
+
         return test.get();
+    }
+
+    public static void logStep(String message) {
+
+        System.out.println(message);
+
+        if (getTest() != null) {
+            getTest().pass(message);
+        }
+
     }
 }

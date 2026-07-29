@@ -1,114 +1,101 @@
 package com.AndroidTest.ACollectorUtilityOrderCompleteFlow;
 
+import Base.BaseClassMobile;
 import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.Map;
 
-public class GDeliveryOrderAssignToCollectionCenterPage {
+import static Utility.OrderData.orderNumber;
+
+public class GDeliveryOrderAssignToCollectionCenterPage extends BaseClassMobile {
 
     AndroidDriver driver;
-    WebDriverWait wait;
 
     public GDeliveryOrderAssignToCollectionCenterPage(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
-    public void openRequestOrdersAndRODO() throws InterruptedException {
+    public void openRequestOrdersAndRODO() {
 
         // Click Request Orders (RO)
-        WebElement requestOrders = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Request Orders (RO)")));
+        WebElement requestOrders = waitUntilClickable(
+                AppiumBy.accessibilityId("Request Orders (RO)"), 20);
         requestOrders.click();
 
-        System.out.println("Clicked Request Orders (RO)");
+        ExtentTestListener.logStep("Clicked Request Orders (RO)");
 
         // Click RO - DO Tab
-        WebElement roDoTab = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("RO - DO\nTab 3 of 3")));
+        WebElement roDoTab = waitUntilClickable(
+                AppiumBy.accessibilityId("RO - DO\nTab 3 of 3"), 20);
         roDoTab.click();
 
-        System.out.println("Clicked RO - DO Tab");
+        ExtentTestListener.logStep("Clicked RO - DO Tab");
 
         ExtentTestListener.getTest().info("Request Orders and RO-DO Tab clicked successfully");
 
-//=============================================================================================================================//
-        //Tic-checkbox
-        WebElement firstOrderCheckbox = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.androidUIAutomator(
-                                "new UiSelector().className(\"android.widget.CheckBox\").instance(0)")));
+        //=============================================================================================================================//
+        // TIC-CHECKBOX
+        //=============================================================================================================================//
+
+        WebElement firstOrderCheckbox = waitUntilClickable(
+                AppiumBy.androidUIAutomator(
+                        "new UiSelector().className(\"android.widget.CheckBox\").instance(0)"), 20);
 
         firstOrderCheckbox.click();
 
-        System.out.println("Checkbox clicked for Order : AB-RO-60469");
+        ExtentTestListener.logStep("Checkbox clicked for Order : " + orderNumber);
 
-//==============================================================================================================================//
+        //==============================================================================================================================//
+
         // Click Assign to CC
-        WebElement assignToCC = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Assign to CC")));
+        WebElement assignToCC = waitUntilClickable(
+                AppiumBy.accessibilityId("Assign to CC"), 20);
         assignToCC.click();
-        System.out.println("Clicked Assign to CC");
+
+        ExtentTestListener.logStep("Clicked Assign to CC");
 
         // Select Collection Center
-        WebElement cc = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.androidUIAutomator(
-                                "new UiSelector().descriptionContains(\"TTFVaasan\")"
-                        )
-                )
-        );
+        WebElement cc = waitUntilClickable(
+                AppiumBy.androidUIAutomator(
+                        "new UiSelector().descriptionContains(\"TTFVaasan\")"), 20);
 
         driver.executeScript(
                 "mobile: clickGesture",
                 Map.of(
                         "elementId",
-                        ((RemoteWebElement) cc).getId()
-                )
-        );
+                        ((RemoteWebElement) cc).getId()));
 
-        System.out.println("Selected Collection Center - TTFVaasan");
+        ExtentTestListener.logStep("Selected Collection Center - TTFVaasan");
 
         // Click Assign Button
-        WebElement assignBtn = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Assign")));
+        WebElement assignBtn = waitUntilClickable(
+                AppiumBy.accessibilityId("Assign"), 20);
         assignBtn.click();
-        System.out.println("Clicked Assign");
+
+        ExtentTestListener.logStep("Clicked Assign");
 
         // Click OK Popup
-        WebElement okBtn = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        AppiumBy.androidUIAutomator(
-                                "new UiSelector().description(\"OK\")"
-                        )
-                )
-        );
+        WebElement okBtn = waitUntilVisible(
+                AppiumBy.androidUIAutomator(
+                        "new UiSelector().description(\"OK\")"), 20);
 
         okBtn.click();
 
-        System.out.println("Clicked OK Popup");
+        ExtentTestListener.logStep("Clicked OK Popup");
 
-        Thread.sleep(4000);
-        //back button
-        WebElement backBtn = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.androidUIAutomator(
-                                "new UiSelector().className(\"android.view.View\").instance(6)")));
+        // Back Button
+        WebElement backBtn = waitUntilClickable(
+                AppiumBy.androidUIAutomator(
+                        "new UiSelector().className(\"android.view.View\").instance(6)"), 20);
 
         backBtn.click();
 
-        System.out.println("Clicked Back Button");
+        ExtentTestListener.logStep("Clicked Back Button");
 
         ExtentTestListener.getTest().info("Order selected, assigned to Collection Center, and confirmed successfully");
     }

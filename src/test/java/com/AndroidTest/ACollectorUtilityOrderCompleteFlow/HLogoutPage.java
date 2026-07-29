@@ -1,34 +1,27 @@
 package com.AndroidTest.ACollectorUtilityOrderCompleteFlow;
 
+import Base.BaseClassMobile;
+import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-public class HLogoutPage {
+public class HLogoutPage extends BaseClassMobile {
 
     AndroidDriver driver;
-    WebDriverWait wait;
 
     public HLogoutPage(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
     public void clearStorage() throws Exception {
 
         // Click PROFILE
-        WebElement profile = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("PROFILE")));
+        WebElement profile = waitUntilClickable(
+                AppiumBy.accessibilityId("PROFILE"), 20);
 
         profile.click();
-        System.out.println("Clicked PROFILE");
-
-        Thread.sleep(2000);
+        ExtentTestListener.logStep("Clicked PROFILE");
 
         // Scroll down until "Free up space" is visible
         driver.findElement(
@@ -36,37 +29,27 @@ public class HLogoutPage {
                         "new UiScrollable(new UiSelector().scrollable(true))"
                                 + ".scrollIntoView(new UiSelector().description(\"Free up space\"))"));
 
-        System.out.println("Scrolled to Free up space");
+        ExtentTestListener.logStep("Scrolled to Free up space");
 
         // Click Free up space
-        WebElement freeUpSpace = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Free up space")));
+        WebElement freeUpSpace = waitUntilClickable(
+                AppiumBy.accessibilityId("Free up space"), 20);
 
         freeUpSpace.click();
-        System.out.println("Clicked Free up space");
-
-        Thread.sleep(2000);
+        ExtentTestListener.logStep("Clicked Free up space");
 
         // Click Clear Storage
-        WebElement clearStorage = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Clear Storage")));
+        WebElement clearStorage = waitUntilClickable(
+                AppiumBy.accessibilityId("Clear Storage"), 20);
 
         clearStorage.click();
-        System.out.println("Clicked Clear Storage");
-
-        Thread.sleep(3000);
-
+        ExtentTestListener.logStep("Clicked Clear Storage");
 
         // Click Clear Popup Button
-        WebElement clearBtn = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Clear")));
+        WebElement clearBtn = waitUntilClickable(
+                AppiumBy.accessibilityId("Clear"), 20);
 
         clearBtn.click();
-        System.out.println("Clicked Clear Button");
-
-        Thread.sleep(3000);
+        ExtentTestListener.logStep("Clicked Clear Button");
     }
 }

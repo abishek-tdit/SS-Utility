@@ -1,5 +1,7 @@
 package com.AndroidTest.CCollectorNavigateToCollectionCenterFlow;
 
+import Base.BaseClassMobile;
+import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebElement;
@@ -8,7 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class CLogoutPage {
+public class CLogoutPage extends BaseClassMobile {
 
     AndroidDriver driver;
     WebDriverWait wait;
@@ -26,9 +28,9 @@ public class CLogoutPage {
                         AppiumBy.accessibilityId("PROFILE")));
 
         profile.click();
-        System.out.println("Clicked PROFILE");
+        ExtentTestListener.logStep("Clicked PROFILE");
 
-        Thread.sleep(2000);
+
 
         // Scroll down until "Free up space" is visible
         driver.findElement(
@@ -36,7 +38,7 @@ public class CLogoutPage {
                         "new UiScrollable(new UiSelector().scrollable(true))"
                                 + ".scrollIntoView(new UiSelector().description(\"Free up space\"))"));
 
-        System.out.println("Scrolled to Free up space");
+        ExtentTestListener.logStep("Scrolled to Free up space");
 
         // Click Free up space
         WebElement freeUpSpace = wait.until(
@@ -44,9 +46,9 @@ public class CLogoutPage {
                         AppiumBy.accessibilityId("Free up space")));
 
         freeUpSpace.click();
-        System.out.println("Clicked Free up space");
+        ExtentTestListener.logStep("Clicked Free up space");
 
-        Thread.sleep(3000);
+
 
         // Click Clear Storage
         WebElement clearStorage = wait.until(
@@ -54,9 +56,9 @@ public class CLogoutPage {
                         AppiumBy.accessibilityId("Clear Storage")));
 
         clearStorage.click();
-        System.out.println("Clicked Clear Storage");
+        ExtentTestListener.logStep("Clicked Clear Storage");
 
-        Thread.sleep(4000);
+
 
         // Click Clear Popup Button
         WebElement clearBtn = wait.until(
@@ -64,8 +66,8 @@ public class CLogoutPage {
                         AppiumBy.accessibilityId("Clear")));
 
         clearBtn.click();
-        System.out.println("Clicked Clear Button");
+        ExtentTestListener.logStep("Clicked Clear Button");
 
-        Thread.sleep(3000);
+
     }
 }

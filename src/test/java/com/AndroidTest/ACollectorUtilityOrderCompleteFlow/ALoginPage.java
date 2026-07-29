@@ -1,6 +1,7 @@
 package com.AndroidTest.ACollectorUtilityOrderCompleteFlow;
 
 import Base.BaseClassMobile;
+import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -11,7 +12,7 @@ public class ALoginPage extends BaseClassMobile {
 
         try {
             //ENTER MOBILE NO
-            System.out.println("Entering Mobile Number...");
+            ExtentTestListener.logStep("Entering Mobile Number...");
 
             WebElement mobileField = wait.until(
                     ExpectedConditions.visibilityOfElementLocated(
@@ -23,7 +24,7 @@ public class ALoginPage extends BaseClassMobile {
             mobileField.sendKeys(mobileNumber);
 
             //PASSWORD
-            System.out.println("Entering Password...");
+            ExtentTestListener.logStep("Entering Password...");
 
             WebElement passwordField = wait.until(
                     ExpectedConditions.visibilityOfElementLocated(
@@ -37,7 +38,7 @@ public class ALoginPage extends BaseClassMobile {
 
 
             // Click Sign In
-            System.out.println("Clicking Sign In Button...");
+            ExtentTestListener.logStep("Clicking Sign In Button...");
 
             WebElement signInButton = wait.until(
                     ExpectedConditions.elementToBeClickable(
@@ -45,12 +46,13 @@ public class ALoginPage extends BaseClassMobile {
 
             signInButton.click();
 
-            System.out.println("Login Button Clicked Successfully");
+            ExtentTestListener.logStep("Login Button Clicked Successfully");
 
         }
-        catch (Exception e) {
+        catch (Exception e)
+        {
 
-            System.out.println("Login Failed : " + e.getMessage());
+            ExtentTestListener.logStep("Login Failed : " + e.getMessage());
             throw new RuntimeException("Login Flow Failed", e);
         }
     }

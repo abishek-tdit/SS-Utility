@@ -1,5 +1,7 @@
 package com.AndroidTest.BCollectionCenterAcceptOrderFlow;
 
+import Base.BaseClassMobile;
+import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebElement;
@@ -8,7 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class CLogoutPage {
+public class CLogoutPage extends BaseClassMobile {
 
     AndroidDriver driver;
     WebDriverWait wait;
@@ -31,7 +33,7 @@ public class CLogoutPage {
                         "direction", "up",
                         "percent", 0.8));
 
-        Thread.sleep(2000);
+
 
         // Click Account
         WebElement account = wait.until(
@@ -40,7 +42,7 @@ public class CLogoutPage {
 
         account.click();
 
-        System.out.println("Clicked Account");
+        ExtentTestListener.logStep("Clicked Account");
 
         // Scroll down and click Free up Space
         WebElement freeupSpace = driver.findElement(
@@ -49,9 +51,9 @@ public class CLogoutPage {
                                 + ".scrollIntoView(new UiSelector().description(\"Free up Space\"))"));
 
         freeupSpace.click();
-        System.out.println("Clicked Free up Space");
+        ExtentTestListener.logStep("Clicked Free up Space");
 
-        Thread.sleep(2000);
+
 
         // Click Clear Storage
         WebElement clearStorage = wait.until(
@@ -60,12 +62,12 @@ public class CLogoutPage {
 
         clearStorage.click();
 
-        Thread.sleep(5000);
+
 
         driver.activateApp("com.smartsort.utilities");
-        System.out.println("Clicked Clear Storage");
+        ExtentTestListener.logStep("Clicked Clear Storage");
 
-        Thread.sleep(2000);
+
 
         // Click Clear Popup
         WebElement clearBtn = wait.until(
@@ -73,8 +75,8 @@ public class CLogoutPage {
                         AppiumBy.accessibilityId("Clear")));
 
         clearBtn.click();
-        System.out.println("Clicked Clear Popup");
+        ExtentTestListener.logStep("Clicked Clear Popup");
 
-        Thread.sleep(3000);
+
     }
 }

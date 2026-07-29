@@ -2,13 +2,10 @@ package Utility;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebElement;
-
 import org.openqa.selenium.remote.RemoteWebElement;
-
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -17,38 +14,54 @@ import java.util.Map;
 
 public class MobileUtility {
 
-    private AndroidDriver driver;
-    private WebDriverWait wait;
+    private final AndroidDriver driver;
+    private final WebDriverWait wait;
 
     public MobileUtility(AndroidDriver driver) {
 
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+
+        // Fast explicit wait
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(8));
     }
 
+    //==========================
+    // FIND ELEMENT
+    //==========================
 
-    //SEND KEYS
+    private WebElement find(By locator) {
+
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+    //==========================
+    // SEND KEYS
+    //==========================
+
     public void sendKeys(By locator, String value) {
 
-        WebElement element = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(locator));
+        WebElement element = find(locator);
 
         element.click();
         element.clear();
         element.sendKeys(value);
     }
 
+    //==========================
+    // NORMAL CLICK
+    //==========================
 
-    //NORMAL CLICK
     public void click(By locator) {
 
-        WebElement element = wait.until(
-                ExpectedConditions.elementToBeClickable(locator));
-
-        element.click();
+        wait.until(
+                        ExpectedConditions.elementToBeClickable(locator))
+                .click();
     }
 
-    //MOBILE STRONG CLICK
+    //==========================
+    // MOBILE CLICK
+    //==========================
+
     public void mobileClick(By locator) {
 
         WebElement element = wait.until(
@@ -61,12 +74,15 @@ public class MobileUtility {
                         ((RemoteWebElement) element).getId()));
     }
 
+    //==========================
+    // WAITS
+    //==========================
 
-    //WAIT METHODS
-    public void waitForVisible(By locator) {
+    public WebElement waitForVisible(By locator) {
 
         wait.until(
                 ExpectedConditions.visibilityOfElementLocated(locator));
+        return null;
     }
 
     public void waitForClickable(By locator) {
@@ -75,21 +91,25 @@ public class MobileUtility {
                 ExpectedConditions.elementToBeClickable(locator));
     }
 
+    //==========================
+    // HIDE KEYBOARD
+    //==========================
 
-    //HIDE KEYBOARD
     public void hideKeyboard() {
 
         try {
-            driver.hideKeyboard();
-        }
-        catch (Exception e) {
 
-            System.out.println("Keyboard not visible");
+            driver.hideKeyboard();
+
+        } catch (Exception ignored) {
+
         }
     }
 
+    //==========================
+    // SCROLL TO TEXT
+    //==========================
 
-    //SCROLL TEXT
     public void scrollToText(String text) {
 
         driver.findElement(
@@ -100,8 +120,10 @@ public class MobileUtility {
                                 + text + "\"))"));
     }
 
+    //==========================
+    // SCROLL TO DESCRIPTION
+    //==========================
 
-    //SCROLL ACCESSIBILITY ID
     public void scrollToDescription(String description) {
 
         driver.findElement(
@@ -112,79 +134,64 @@ public class MobileUtility {
                                 + description + "\"))"));
     }
 
+    //==========================
+    // SWIPE UP
+    //==========================
 
-    //SWIPE UP
     public void swipeUp() {
 
         Dimension size = driver.manage().window().getSize();
 
-        int startX = size.width / 2;
-
-        int startY = (int) (size.height * 0.80);
-
-        int endY = (int) (size.height * 0.30);
-
         driver.executeScript(
                 "mobile: swipeGesture",
                 Map.of(
-                        "left", startX,
-                        "top", startY,
+                        "left", size.width / 2,
+                        "top", (int) (size.height * 0.80),
                         "width", 100,
                         "height", 600,
                         "direction", "up",
                         "percent", 0.75));
     }
 
+    //==========================
+    // SWIPE DOWN
+    //==========================
 
-    //SWIPE DOWN
     public void swipeDown() {
 
         Dimension size = driver.manage().window().getSize();
 
-        int startX = size.width / 2;
-
-        int startY = (int) (size.height * 0.30);
-
-        int endY = (int) (size.height * 0.80);
-
         driver.executeScript(
                 "mobile: swipeGesture",
                 Map.of(
-                        "left", startX,
-                        "top", startY,
+                        "left", size.width / 2,
+                        "top", (int) (size.height * 0.30),
                         "width", 100,
                         "height", 600,
                         "direction", "down",
                         "percent", 0.75));
     }
+    public WebElement waitVisible(By locator) {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
 
+    public void waitGone(WebElement element) {
+        wait.until(ExpectedConditions.invisibilityOf(element));
+    }
+    //==========================
+    // LONG PRESS
+    //==========================
 
-    //LONG PRESS
     public void longPress(By locator) {
 
         WebElement element = wait.until(
-                ExpectedConditions.presenceOfElementLocated(locator)
-        );
+                ExpectedConditions.presenceOfElementLocated(locator));
 
         driver.executeScript(
                 "mobile: longClickGesture",
                 Map.of(
                         "elementId",
                         ((RemoteWebElement) element).getId(),
-                        "duration", 2000));
-    }
-
-
-    //DELAY
-    public void delay(int seconds) {
-
-        try {
-
-            Thread.sleep(seconds * 1000L);
-        }
-        catch (InterruptedException e) {
-
-            Thread.currentThread().interrupt();
-        }
+                        "duration", 1500));
     }
 }

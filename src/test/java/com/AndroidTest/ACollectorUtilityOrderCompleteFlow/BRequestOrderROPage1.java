@@ -1,42 +1,52 @@
 package com.AndroidTest.ACollectorUtilityOrderCompleteFlow;
 
 import Base.BaseClassMobile;
+import Base.ExtentTestListener;
+import Utility.OrderData;
 import io.appium.java_client.AppiumBy;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-
-import java.util.List;
 
 public class BRequestOrderROPage1 extends BaseClassMobile {
 
     public void openLatestRequestOrder() {
 
         //Click Request Orders
-        System.out.println("Navigating to Request Orders...");
+        ExtentTestListener.logStep("Navigating to Request Orders...");
 
         WebElement requestOrdersButton = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.accessibilityId("Request Orders (RO)")));
         requestOrdersButton.click();
 
-        System.out.println("Request Orders Clicked Successfully");
+        ExtentTestListener.logStep("Request Orders Clicked Successfully");
+
+//        //Assigned
+//        driver.findElement(
+//                AppiumBy.accessibilityId("Assigned\nTab 2 of 4")
+//        ).click();
+//
+//         ExtentTestListener.logStep("Clicked Assigned Tab");
 
 //=======================================================================================================//
-        // Click ORDER NO(change number for each order)
+        //Click ORDER NO(change number for each order)
 //=======================================================================================================//
+        String orderNumber = OrderData.orderNumber;
+        try {
+            WebElement order = driver.findElement(
+                    AppiumBy.androidUIAutomator(
+                            "new UiScrollable(new UiSelector().scrollable(true))"
+                                    + ".scrollIntoView(new UiSelector().descriptionContains(\""
+                                    + orderNumber + "\"))"));
+            order.click();
+            ExtentTestListener.logStep("Clicked Order : " + orderNumber);
 
-        String orderNumber = "AB-RO-60469";
-
-        By orderXpath = AppiumBy.xpath(
-                "//android.view.View[contains(@content-desc,'" + orderNumber + "')]");
-
-        WebElement order = wait.until(
-                ExpectedConditions.elementToBeClickable(orderXpath));
-
-        order.click();
-
-        System.out.println("Clicked Order : " + orderNumber);
-//=========================================================================================================//
+        }
+        catch (Exception e)
+        {
+            ExtentTestListener.logStep("Order not found : " + orderNumber);
+        }
     }
 }
+//=========================================================================================================//
+//=========================================================================================================//

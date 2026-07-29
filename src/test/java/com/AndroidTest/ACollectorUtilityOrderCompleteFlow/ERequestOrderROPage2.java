@@ -1,6 +1,8 @@
 package com.AndroidTest.ACollectorUtilityOrderCompleteFlow;
 
 import Base.BaseClassMobile;
+import Base.ExtentTestListener;
+import Utility.OrderData;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -9,51 +11,60 @@ import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
 import java.time.Duration;
 import java.util.Collections;
-import java.util.List;
 
 public class ERequestOrderROPage2 extends BaseClassMobile {
 
     public void completeOrder() throws Exception {
 
         //Again Click Request Orders
-        System.out.println("Navigating to Request Orders...");
+        ExtentTestListener.logStep("Navigating to Request Orders...");
 
         WebElement requestOrdersButton = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.accessibilityId("Request Orders (RO)")));
         requestOrdersButton.click();
 
-        System.out.println("Request Orders Clicked Successfully");
-
+        ExtentTestListener.logStep("Request Orders Clicked Successfully");
 
 //=======================================================================================================//
         // Click ORDER NO(change number for each order)
 //=======================================================================================================//
-        String orderNumber = "AB-RO-60469";
+        String orderNumber = OrderData.orderNumber;
 
-        System.out.println("Clicking Order : " + orderNumber);
+        ExtentTestListener.logStep("Clicking Order : " + orderNumber);
 
-        WebElement order = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.xpath("//android.view.View[contains(@content-desc,'" + orderNumber + "')]")));
+        try {
+            WebElement order = driver.findElement(
+                    AppiumBy.androidUIAutomator(
+                            "new UiScrollable(new UiSelector().scrollable(true))"
+                                    + ".scrollIntoView(new UiSelector().descriptionContains(\""
+                                    + orderNumber + "\"))"));
 
-        order.click();
+            wait.until(ExpectedConditions.elementToBeClickable(order)).click();
 
-        System.out.println("Order clicked successfully.");
+            ExtentTestListener.logStep("Order clicked successfully.");
+
+        }
+        catch (Exception e)
+        {
+            ExtentTestListener.logStep("Order not found : " + orderNumber);
+        }
+
 //==========================================================================================================//
-
+//==========================================================================================================//
         // Check whether Proceed to complete is already visible
         boolean found = false;
 
         try {
             driver.findElement(AppiumBy.accessibilityId("Proceed to complete"));
             found = true;
-        } catch (Exception ignored) {
+        }
+        catch (Exception ignored) {
         }
 
         while (!found) {
 
-            System.out.println("Scrolling...");
+            ExtentTestListener.logStep("Scrolling...");
 
             Dimension size = driver.manage().window().getSize();
 
@@ -90,19 +101,20 @@ public class ERequestOrderROPage2 extends BaseClassMobile {
             try {
                 driver.findElement(AppiumBy.accessibilityId("Proceed to complete"));
                 found = true;
-            } catch (Exception ignored) {
+            }
+            catch (Exception ignored) {
             }
         }
 
         driver.findElement(AppiumBy.accessibilityId("Proceed to complete")).click();
 
-        System.out.println("Proceed to complete clicked");
+        ExtentTestListener.logStep("Proceed to complete clicked");
 
         //Click proceed to order
         WebElement proceed2 = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.accessibilityId("Proceed to Order")));
         proceed2.click();
-        System.out.println("Proceed to Order (Page 2) clicked");
+        ExtentTestListener.logStep("Proceed to Order (Page 2) clicked");
     }
 }

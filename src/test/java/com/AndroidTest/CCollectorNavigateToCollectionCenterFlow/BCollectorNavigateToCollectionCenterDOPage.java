@@ -1,11 +1,10 @@
 package com.AndroidTest.CCollectorNavigateToCollectionCenterFlow;
 
 import Base.BaseClassMobile;
+import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-
-import static Base.BaseClassMobile.wait;
 
 public class BCollectorNavigateToCollectionCenterDOPage extends BaseClassMobile {
 
@@ -13,103 +12,84 @@ public class BCollectorNavigateToCollectionCenterDOPage extends BaseClassMobile 
 
         try {
 
-            System.out.println("Clicking Delivery Orders (DO)...");
+            // Click Delivery Orders
+            ExtentTestListener.logStep("Clicking Delivery Orders (DO)...");
 
-            WebElement deliveryOrders = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.accessibilityId("Delivery Orders (DO)")));
-
+            WebElement deliveryOrders = waitUntilClickable(
+                    AppiumBy.accessibilityId("Delivery Orders (DO)"), 20);
             deliveryOrders.click();
 
-            Thread.sleep(2000);
+            // Click Accepted Tab
+            ExtentTestListener.logStep("Clicking Accepted Tab...");
 
-            System.out.println("Clicking Accepted Tab...");
-
-            WebElement acceptedTab = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.androidUIAutomator(
-                                    "new UiSelector().descriptionContains(\"Accepted\")")));
+            WebElement acceptedTab = waitUntilClickable(
+                    AppiumBy.androidUIAutomator(
+                            "new UiSelector().descriptionContains(\"Accepted\")"), 20);
 
             acceptedTab.click();
-            System.out.println("Accepted Tab Clicked Successfully");
 
-            Thread.sleep(2000);
+            ExtentTestListener.logStep("Accepted Tab Clicked Successfully");
 
-            // Click First Order from Accepted List
-            System.out.println("Clicking Order Details...");
+            // Click First Order
+            ExtentTestListener.logStep("Clicking Order Details...");
 
-            WebElement orderDetails = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.xpath("(//android.view.View[contains(@content-desc,'AB-DO-')])[1]")));
+            WebElement orderDetails = waitUntilClickable(
+                    AppiumBy.xpath("(//android.view.View[contains(@content-desc,'AB-DO-')])[1]"), 20);
 
             orderDetails.click();
-            Thread.sleep(2000);
 
-            // Click Start Navigation
-            System.out.println("Clicking Start Navigation...");
-
-            WebElement startNavigation = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.accessibilityId("Start Navigation")));
+            // First Start Navigation
+            WebElement startNavigation = waitUntilClickable(
+                    AppiumBy.accessibilityId("Start Navigation"), 20);
 
             startNavigation.click();
-            Thread.sleep(6000);
 
-            // Second Start Navigation Click (Next Page)
-            System.out.println("Clicking Second Start Navigation...");
+            ExtentTestListener.logStep("First Start Navigation Clicked");
 
-            WebElement secondStartNavigation = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.accessibilityId("Start Navigation")));
+            // Wait until first button disappears
+            wait.until(ExpectedConditions.stalenessOf(startNavigation));
+
+            // Now locate the second button
+            WebElement secondStartNavigation = waitUntilClickable(
+                    AppiumBy.accessibilityId("Start Navigation"), 20);
 
             secondStartNavigation.click();
 
-            System.out.println("Second Start Navigation Clicked Successfully");
+            ExtentTestListener.logStep("Second Start Navigation Clicked Successfully");
 
-            Thread.sleep(5000);
+            // Reached Destination
+            ExtentTestListener.logStep("Waiting for Reached Destination...");
 
-            // Click Reached Destination
-            System.out.println("Clicking Reached Destination...");
-
-            WebElement reachedDestination = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.accessibilityId("Reached Destination")));
+            WebElement reachedDestination = waitUntilClickable(
+                    AppiumBy.accessibilityId("Reached Destination"), 20);
 
             reachedDestination.click();
             Thread.sleep(4000);
+            // OK Popup
+            ExtentTestListener.logStep("Clicking OK Popup...");
 
-            // Click OK Popup
-            System.out.println("Clicking OK Popup...");
-
-            WebElement okButton = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.accessibilityId("OK")));
+            WebElement okButton = waitUntilClickable(
+                    AppiumBy.accessibilityId("OK"), 20);
 
             okButton.click();
-            Thread.sleep(2000);
 
-            System.out.println("Navigation completed successfully.");
+            ExtentTestListener.logStep("Navigation completed successfully.");
 
-            // Click Back
-            System.out.println("Clicking Back Button...");
+            // Back Button
+            ExtentTestListener.logStep("Clicking Back Button...");
 
-            WebElement backButton = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            AppiumBy.androidUIAutomator(
-                                    "new UiSelector().className(\"android.view.View\").instance(6)")));
+            WebElement backButton = waitUntilClickable(
+                    AppiumBy.androidUIAutomator(
+                            "new UiSelector().className(\"android.view.View\").instance(6)"), 20);
 
             backButton.click();
 
-            Thread.sleep(2000);
+            ExtentTestListener.logStep("Back Button Clicked Successfully");
 
-            System.out.println("Back Button Clicked Successfully");
+        } catch (Exception e) {
 
-
-        }
-        catch (Exception e) {
-
-            System.out.println("Error while opening Accepted Delivery Orders: "
-                    + e.getMessage());
+            ExtentTestListener.logStep(
+                    "Error while opening Accepted Delivery Orders: " + e.getMessage());
 
             throw e;
         }
