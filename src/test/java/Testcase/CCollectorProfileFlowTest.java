@@ -46,8 +46,8 @@ public class CCollectorProfileFlowTest extends BaseClassMobile {
         businessHoursPage.clickBusinessHours();
 
         //Free Up Space:
-        GFreeUpSpaceAndLogoutPage logoutPage = new GFreeUpSpaceAndLogoutPage();
-        logoutPage.freeUpSpaceAndLogout();
+        GLogoutPage logoutPage = new GLogoutPage();
+        logoutPage.logout();
 
         ExtentTestListener.logStep("✅ Profile Flow Completed Successfully");
     }

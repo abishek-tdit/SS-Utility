@@ -147,7 +147,7 @@ public class CCollectorBoardValidationPage extends BaseClassMobile {
                     sameScreen = 0;
                 }
 
-                scrollDown();
+                scrollDown1();
 
                 Thread.sleep(1500);
             }
@@ -173,7 +173,7 @@ public class CCollectorBoardValidationPage extends BaseClassMobile {
 
 
     // Scroll Down
-    private void scrollDown() {
+    private void scrollDown1() {
 
         Dimension size = driver.manage().window().getSize();
 

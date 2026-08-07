@@ -1,8 +1,9 @@
 package Base;
 
 import io.appium.java_client.android.AndroidDriver;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -15,9 +16,9 @@ import org.testng.annotations.BeforeSuite;
 import java.net.URL;
 import java.time.Duration;
 
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
 import java.io.File;
+import java.util.Collections;
+
 import org.apache.commons.io.FileUtils;
 
 public class BaseClassMobile {
@@ -121,6 +122,42 @@ public class BaseClassMobile {
     public WebElement waitUntilClickable(By locator, int seconds) {
         return new WebDriverWait(driver, Duration.ofSeconds(seconds))
                 .until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    //=========================================================
+    // Scroll Down (Finger Swipes Up)
+    //=========================================================
+
+    public static void scrollDown() {
+
+        Dimension size = driver.manage().window().getSize();
+
+        int x = size.width / 2;
+        int startY = (int) (size.height * 0.80);
+        int endY = (int) (size.height * 0.20);
+
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence swipe = new Sequence(finger, 1);
+
+        swipe.addAction(finger.createPointerMove(
+                Duration.ZERO,
+                PointerInput.Origin.viewport(),
+                x,
+                startY));
+
+        swipe.addAction(finger.createPointerDown(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        swipe.addAction(finger.createPointerMove(
+                Duration.ofMillis(700),
+                PointerInput.Origin.viewport(),
+                x,
+                endY));
+
+        swipe.addAction(finger.createPointerUp(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        driver.perform(Collections.singletonList(swipe));
     }
     public static void relaunchApp() {
 
