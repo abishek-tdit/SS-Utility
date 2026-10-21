@@ -7,27 +7,25 @@ import org.testng.annotations.Test;
 
 public class B3CollectorSupervisorRescheduleApprovalFlowTest extends BaseClassMobile {
 
-    @Test(priority = 2)
+    @Test(priority = 7)
     public void RescheduleApprovalCollectorSupervisorFlow() throws Exception {
 
-        //Charlesind     : 0512345600 Supervisor
-
         //Login:
-//        ASupervisorLoginPage loginPage = new ASupervisorLoginPage();
-//        loginPage.login("0512345600",
-//                "Admin@194");
-//
-//        ExtentTestListener.logStep("Login Completed Successfully");
-//
-//        // Reschedule Approval
-//        BRescheduleApprovalPage rescheduleApprovalPage = new BRescheduleApprovalPage();
-//        rescheduleApprovalPage.openRescheduleOrders();
-//
-//        // Launch Chrome
-//        CLoginWebExecutivePage executiveLogin = new CLoginWebExecutivePage();
-//        executiveLogin.loginExecutive(
-//                "SOEQA",
-//                "SOEQA");
+        ASupervisorLoginPage loginPage = new ASupervisorLoginPage();
+        loginPage.login("0512345600",
+                "Admin@194");
+
+        ExtentTestListener.logStep("Login Completed Successfully");
+
+        // Reschedule Approval
+        BRescheduleApprovalPage rescheduleApprovalPage = new BRescheduleApprovalPage();
+        rescheduleApprovalPage.openRescheduleOrders();
+
+        // Launch Chrome
+        CLoginWebExecutivePage executiveLogin = new CLoginWebExecutivePage();
+        executiveLogin.loginExecutive(
+                "SOEApprovals",
+                "Admin@194");
 
         //Order History:
         DOrderHistoryPage.openCancelledOrderDetails();

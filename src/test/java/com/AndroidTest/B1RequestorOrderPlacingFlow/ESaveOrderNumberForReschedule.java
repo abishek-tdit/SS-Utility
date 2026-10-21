@@ -2,7 +2,7 @@ package com.AndroidTest.B1RequestorOrderPlacingFlow;
 
 import Base.BasePage;
 import Base.ExtentTestListener;
-import Utility.BOrderDataReschedule;
+import utilities.DOrderDataReschedule;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
@@ -48,12 +48,12 @@ public class ESaveOrderNumberForReschedule extends BasePage {
 
         if (matcher.find()) {
 
-            BOrderDataReschedule.orderNumberReschedule = matcher.group();
+            DOrderDataReschedule.orderNumberReschedule = matcher.group();
 
-            System.out.println("Saved Order Number : " + BOrderDataReschedule.orderNumberReschedule);
+            System.out.println("Saved Order Number : " + DOrderDataReschedule.orderNumberReschedule);
 
             ExtentTestListener.logStep(
-                    "Order Number Saved : " + BOrderDataReschedule.orderNumberReschedule);
+                    "Order Number Saved : " + DOrderDataReschedule.orderNumberReschedule);
         }
         else
         {

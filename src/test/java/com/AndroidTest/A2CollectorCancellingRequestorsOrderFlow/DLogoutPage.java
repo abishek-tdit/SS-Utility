@@ -4,11 +4,14 @@ import Base.BaseClassMobile;
 import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 
 public class DLogoutPage extends BaseClassMobile {
 
@@ -20,7 +23,7 @@ public class DLogoutPage extends BaseClassMobile {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
-    public void clearStorage() throws Exception {
+    public void Logout() throws Exception {
 
         //Click PROFILE
         WebElement profile = wait.until(
@@ -32,43 +35,60 @@ public class DLogoutPage extends BaseClassMobile {
 
         Thread.sleep(2000);
 
-        //Scroll down until "Free up space" is visible
+
+        // Scroll down until "Logout from Device" is visible
+        scrollDown();
         driver.findElement(
                 AppiumBy.androidUIAutomator(
-                        "new UiScrollable(new UiSelector().scrollable(true))"
-                                + ".scrollIntoView(new UiSelector().description(\"Free up space\"))"));
+                        "new UiScrollable(new UiSelector().scrollable(true))" +
+                                ".scrollIntoView(" +
+                                "new UiSelector().description(\"Logout from Device\")" + ")"
+                ));
 
-        ExtentTestListener.logStep("Scrolled to Free up space");
+        ExtentTestListener.logStep("Scrolled to Logout from Device");
 
-        //Click Free up space
-        WebElement freeUpSpace = wait.until(
+
+
+        // Click "Logout from Device"
+        WebElement logoutFromDevice = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Free up space")));
+                        AppiumBy.accessibilityId("Logout from Device")));
 
-        freeUpSpace.click();
-        ExtentTestListener.logStep("Clicked Free up space");
+        logoutFromDevice.click();
 
-        Thread.sleep(2000);
+        ExtentTestListener.logStep("Clicked Logout from Device");
 
-        //Click Clear Storage
-        WebElement clearStorage = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Clear Storage")));
+        // Wait for Logout Confirmation Popup
+        By logoutButton = AppiumBy.xpath(
+                "//android.widget.Button[@content-desc='Logout']");
 
-        clearStorage.click();
-        ExtentTestListener.logStep("Clicked Clear Storage");
+        WebElement logout = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(logoutButton));
 
-        Thread.sleep(3000);
+        ExtentTestListener.logStep("Logout confirmation popup displayed");
 
+        // Click Logout
+        try {
 
-        //Click Clear Popup Button
-        WebElement clearBtn = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Clear")));
+            logout.click();
 
-        clearBtn.click();
-        ExtentTestListener.logStep("Clicked Clear Button");
+            ExtentTestListener.logStep(
+                    "Clicked Logout confirmation button successfully."
+            );
 
-        Thread.sleep(3000);
+        }
+        catch (Exception e)
+        {
+            Map<String, Object> params = new HashMap<>();
+            params.put("x", 560);
+            params.put("y", 924);
+
+            driver.executeScript(
+                    "mobile: clickGesture",
+                    params);
+
+            ExtentTestListener.logStep(
+                    "Clicked Logout confirmation button using coordinate tap.");
+        }
     }
 }

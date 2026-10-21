@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 
 public class B1RequestorOrderPlacingFlowTest extends BaseClassMobile {
 
-    @Test(priority = 1)
+    @Test(priority = 5)
     public void smartSortOrderFlow() throws Exception {
 
         //=========================================================
@@ -18,18 +18,26 @@ public class B1RequestorOrderPlacingFlowTest extends BaseClassMobile {
         Thread.sleep(5000);
 
         // Location
-        BLocationPage locationPage = new BLocationPage(driver);
+        ALocationPage locationPage = new ALocationPage(driver);
         locationPage.selectLocation();
 
-        // Door Pickup
-        CDoorPickupPage pickupPage = new CDoorPickupPage(driver);
-        pickupPage.selectPickup();
+        // DOORSTEP PICKUP
+        BDoorPickupPage pickupPage = new BDoorPickupPage(driver);
+        pickupPage.selectDoorstepPickupFlow();
 
-        // Slot
-        DSlotPage slotPage = new DSlotPage(driver);
-        slotPage.selectSlot();
+        // ADDRESS
+//        CAddressPage addressPage = new CAddressPage(driver);
+//        addressPage.updateAddressFromSavedAddress();
+
+        // SLOT + PICKUP INSTRUCTIONS + CONFIRM ORDER + OK
+        DSlotPage slotPage = new DSlotPage();
+        slotPage.selectMaterialCategory();
+        slotPage.clickFirstAvailableSlot();
+        slotPage.clickConfirmOrder();
+        slotPage.clickOKPopup();
 
         // Save Order Number
+        Thread.sleep(5000);
         ESaveOrderNumberForReschedule saveOrder = new ESaveOrderNumberForReschedule(driver);
         saveOrder.saveRecentlyPlacedOrderNumber();
 

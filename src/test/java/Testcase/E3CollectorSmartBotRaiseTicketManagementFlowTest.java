@@ -2,36 +2,27 @@ package Testcase;
 
 import Base.BaseClassMobile;
 import Base.ExtentTestListener;
-import com.AndroidTest.E3CollectorSmartBotRaiseTicketManagementFlow.ALoginPage;
-import com.AndroidTest.E3CollectorSmartBotRaiseTicketManagementFlow.BSmartBotPage;
-import com.AndroidTest.E3CollectorSmartBotRaiseTicketManagementFlow.CRaiseSupportTicketPage;
-import com.AndroidTest.E3CollectorSmartBotRaiseTicketManagementFlow.DTicketHistoryPage;
+import com.AndroidTest.E3CollectorSmartBotRaiseTicketManagementFlow.ASmartBotPage;
+import com.AndroidTest.E3CollectorSmartBotRaiseTicketManagementFlow.BRaiseSupportTicketPage;
+import com.AndroidTest.E3CollectorSmartBotRaiseTicketManagementFlow.CTicketHistoryPage;
 import org.testng.annotations.Test;
 
 public class E3CollectorSmartBotRaiseTicketManagementFlowTest extends BaseClassMobile {
 
-    @Test(priority = 1)
-    public void ALoginPage() throws Exception {
-
-        //Abi  : 0578907890
-        //TDIT : 0500000654
-
-        //Login:
-        ALoginPage loginPage = new ALoginPage();
-        loginPage.login("0500000654",
-                        "Admin@194");
-        Thread.sleep(5000);
+    @Test(priority = 13)
+    public void SmartBotTicketManagement() throws Exception {
 
         //Smart Bot:
-        BSmartBotPage smartBotPage = new BSmartBotPage();
+        Thread.sleep(5000);
+        ASmartBotPage smartBotPage = new ASmartBotPage();
         smartBotPage.openRaiseTicket();
 
         //Raise - Ticket:
-        CRaiseSupportTicketPage raiseSupportTicketPage = new CRaiseSupportTicketPage();
+        BRaiseSupportTicketPage raiseSupportTicketPage = new BRaiseSupportTicketPage();
         raiseSupportTicketPage.raiseSupportTicket();
 
         //Ticket - History:
-        DTicketHistoryPage ticketHistoryPage = new DTicketHistoryPage();
+        CTicketHistoryPage ticketHistoryPage = new CTicketHistoryPage();
         ticketHistoryPage.openTicketHistory();
 
         ExtentTestListener.logStep("Smart Bot Raise Ticket Management Completed");

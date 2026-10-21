@@ -1,154 +1,435 @@
 package com.AndroidTest.A3CollectorSupervisorCancelApprovalFlow;
 
 import Base.ExtentTestListener;
-import Utility.AOrderDataDoorPickup;
+import utilities.COrderDataDoorPickup;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.JavascriptExecutor;
+
 import java.time.Duration;
 
 import static Base.BaseClassMobile.driver;
 
 public class CLoginWebExecutivePage {
 
+    // =========================================================
+    // Web Driver
+    // =========================================================
+
     public static WebDriver webDriver;
     public static WebDriverWait wait;
+
+    private static final int WAIT_TIME = 30;
+
+    // =========================================================
+    // Login Locators
+    // =========================================================
+
+    private final By USERNAME_FIELD =
+            By.id("email1");
+
+    private final By PASSWORD_FIELD =
+            By.xpath("//input[@type='password']");
+
+    private final By SIGN_IN_BUTTON =
+            By.xpath("//span[normalize-space()='Sign In']");
+
+    // =========================================================
+    // NEW EXECUTIVE PORTAL LOCATORS
+    // =========================================================
+
+    private final By SOE_ORDER_CANCEL =
+            By.xpath("//span[normalize-space()='SOE Order Cancel']");
+
+    private final By APPROVE_ICON =
+            By.xpath(".//i[@class='pi pi-check-circle approve-icon']");
+
+    private final By REASON_DROPDOWN =
+            By.xpath("//span[@aria-label='Select Reason']");
+
+    private final By DUPLICATE_ORDER =
+            By.xpath("//span[normalize-space()='Duplicate order']");
+
+    private final By APPROVE_BUTTON =
+            By.xpath("//span[normalize-space()='Approve']");
+
+
+    // =========================================================
+    // Main Method
+    // =========================================================
 
     public void loginExecutive(String username, String password) {
 
         try {
 
+            // =====================================================
             // Launch Chrome
+            // =====================================================
+
+            ExtentTestListener.logStep(
+                    "Launching Executive Chrome Browser"
+            );
+
             webDriver = new ChromeDriver();
+
             webDriver.manage().window().maximize();
 
-            wait = new WebDriverWait(webDriver, Duration.ofSeconds(30));
+            wait = new WebDriverWait(
+                    webDriver,
+                    Duration.ofSeconds(WAIT_TIME)
+            );
 
-            // Open URL
-            webDriver.get("https://qa-bo-executive.smartsortsupport.com");
+            // =====================================================
+            // Open Executive Portal
+            // =====================================================
 
-            ExtentTestListener.logStep("Executive Login Page Opened");
+            webDriver.get(
+                    "https://qa-bo-executive.smartsortsupport.com"
+            );
 
-            // Username
+            ExtentTestListener.logStep(
+                    "Executive Login Page Opened"
+            );
+
+            // =====================================================
+            // Enter Username
+            // =====================================================
+
             WebElement usernameField = wait.until(
                     ExpectedConditions.visibilityOfElementLocated(
-                            By.id("email1")));
+                            USERNAME_FIELD
+                    )
+            );
 
             usernameField.clear();
             usernameField.sendKeys(username);
 
-            ExtentTestListener.logStep("Username Entered");
+            ExtentTestListener.logStep(
+                    "Username Entered"
+            );
 
-            // Password
+            // =====================================================
+            // Enter Password
+            // =====================================================
+
             WebElement passwordField = wait.until(
                     ExpectedConditions.visibilityOfElementLocated(
-                            By.xpath("//input[@type='password']")));
+                            PASSWORD_FIELD
+                    )
+            );
 
             passwordField.clear();
             passwordField.sendKeys(password);
 
-            ExtentTestListener.logStep("Password Entered");
+            ExtentTestListener.logStep(
+                    "Password Entered"
+            );
 
-            // Login Button
-            WebElement signInBtn = wait.until(
+            // =====================================================
+            // Click Sign In
+            // =====================================================
+
+            WebElement signInButton = wait.until(
                     ExpectedConditions.elementToBeClickable(
-                            By.xpath("//span[text()='Sign In']")));
+                            SIGN_IN_BUTTON
+                    )
+            );
 
-            signInBtn.click();
+            signInButton.click();
 
-            ExtentTestListener.logStep("Executive Login Successful");
+            ExtentTestListener.logStep(
+                    "Executive Login Successful"
+            );
 
-            Thread.sleep(5000);
+            // =====================================================
+            // SOE Order Cancel
+            // =====================================================
 
-            // Swipe table horizontally to left
-            for (int i = 0; i < 2; i++) {
-                JavascriptExecutor js = (JavascriptExecutor) webDriver;
-                js.executeScript(
-                        "window.scrollBy(500,0);");
+            WebElement soeOrderCancel = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                            SOE_ORDER_CANCEL
+                    )
+            );
 
-                Thread.sleep(1500);
+            soeOrderCancel.click();
+
+            ExtentTestListener.logStep(
+                    "SOE Order Cancel clicked successfully"
+            );
+
+            // =====================================================
+            // Get Saved Order Number
+            // =====================================================
+
+            String orderNumber =
+                    COrderDataDoorPickup.orderNumberDoorPickup;
+
+            if (orderNumber == null ||
+                    orderNumber.trim().isEmpty()) {
+
+                throw new RuntimeException(
+                        "Door Pickup Order Number is empty or null"
+                );
             }
 
-            ExtentTestListener.logStep("Table Swiped Left");
+            orderNumber = orderNumber.trim();
 
-            // Get the saved Door Pickup order number
-            String orderNumber = AOrderDataDoorPickup.orderNumberDoorPickup;
+            ExtentTestListener.logStep(
+                    "Searching Executive Portal for Order : "
+                            + orderNumber
+            );
 
+            // =====================================================
+            // Order Row Locator
+            // =====================================================
 
-            // Dynamic Approve icon XPath
-            String approveXpath =
-                    "//tr[td[contains(normalize-space(),'" + orderNumber + "')]]" +
-                            "//i[contains(@class,'approve-icon')]";
+            By orderRowLocator = By.xpath(
+                    "//tr[.//td[contains(normalize-space(.),'"
+                            + orderNumber
+                            + "')]]"
+            );
 
+            // =====================================================
+            // Wait For Order Row
+            // =====================================================
 
-            // Click Approve icon
+            WebElement orderRow = wait.until(
+                    ExpectedConditions.presenceOfElementLocated(
+                            orderRowLocator
+                    )
+            );
+
+            ExtentTestListener.logStep(
+                    "Order Row Found : "
+                            + orderNumber
+            );
+
+            // =====================================================
+            // JavaScript Executor
+            // =====================================================
+
+            JavascriptExecutor js =
+                    (JavascriptExecutor) webDriver;
+
+            // =====================================================
+            // Scroll Order Row Into View
+            // =====================================================
+
+            js.executeScript(
+                    "arguments[0].scrollIntoView({block:'center', inline:'center'});",
+                    orderRow
+            );
+
+            ExtentTestListener.logStep(
+                    "Order Row Scrolled Into View"
+            );
+
+            // =====================================================
+            // Locate Approve Icon Inside Order Row
+            // =====================================================
+
             WebElement approveIcon = wait.until(
-                    ExpectedConditions.elementToBeClickable(By.xpath(approveXpath)));
+                    ExpectedConditions.presenceOfNestedElementLocatedBy(
+                            orderRow,
+                            APPROVE_ICON
+                    )
+            );
 
-            approveIcon.click();
+            ExtentTestListener.logStep(
+                    "Approve Icon Found For Order : "
+                            + orderNumber
+            );
 
-            ExtentTestListener.logStep("Approve icon clicked for Order : " + orderNumber);
+            // =====================================================
+            // Scroll Approve Icon Into View
+            // =====================================================
 
-            Thread.sleep(2000);
-            //reason dropdown
+            js.executeScript(
+                    "arguments[0].scrollIntoView({block:'center', inline:'center'});",
+                    approveIcon
+            );
+
+            // =====================================================
+            // Click Approve Icon
+            // =====================================================
+
+            try {
+
+                wait.until(
+                        ExpectedConditions.elementToBeClickable(
+                                approveIcon
+                        )
+                );
+
+                approveIcon.click();
+
+            }
+            catch (Exception clickException) {
+
+                ExtentTestListener.logStep(
+                        "Normal Approve Icon Click Failed. "
+                                + "Trying JavaScript click."
+                );
+
+                js.executeScript(
+                        "arguments[0].click();",
+                        approveIcon
+                );
+            }
+
+            ExtentTestListener.logStep(
+                    "Approve Icon Clicked For Order : "
+                            + orderNumber
+            );
+
+            // =====================================================
+            // Reason Dropdown
+            // =====================================================
+
             WebElement reasonDropdown = wait.until(
                     ExpectedConditions.elementToBeClickable(
-                            By.xpath("//span[@aria-label='Select Reason']")));
+                            REASON_DROPDOWN
+                    )
+            );
 
             reasonDropdown.click();
 
-            ExtentTestListener.logStep("Reason Dropdown Clicked");
-
-            Thread.sleep(2000);
-
-            //select reason
-            WebElement reason = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            By.xpath("//span[normalize-space()='Unable to reach the requestor']")));
-
-            reason.click();
-
-            ExtentTestListener.logStep("Reason Selected");
-
-            Thread.sleep(2000);
-
-            //approve
-            WebElement approveBtn = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            By.xpath("//span[normalize-space()='Approve']")));
-
-            approveBtn.click();
-
-            ExtentTestListener.logStep("Final Approval Completed");
-
-            Thread.sleep(3000);
-
-            // Close Chrome only
-            webDriver.quit();
-
-            ExtentTestListener.logStep("Chrome Browser Closed");
-
-            // Bring Mobile App to foreground again
-            driver.activateApp("com.smartsort.utilities");
-
-            Thread.sleep(3000);
-
-            ExtentTestListener.logStep("Returned to Mobile Application");
-
-            // Debug
             ExtentTestListener.logStep(
-                    "Mobile Session ID = " +
-                            driver.getSessionId());
+                    "Reason Dropdown Clicked"
+            );
+
+            // =====================================================
+            // Select Duplicate Order
+            // =====================================================
+
+            WebElement duplicateOrder = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                            DUPLICATE_ORDER
+                    )
+            );
+
+            duplicateOrder.click();
+
+            ExtentTestListener.logStep(
+                    "Duplicate Order Reason Selected"
+            );
+
+            // =====================================================
+            // Final Approve
+            // =====================================================
+
+            WebElement approveButton = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                            APPROVE_BUTTON
+                    )
+            );
+
+            approveButton.click();
+
+            ExtentTestListener.logStep(
+                    "Final Approve Button Clicked"
+            );
+
+            // =====================================================
+            // Wait Until Approval Processing Completes
+            // =====================================================
+
+            wait.until(
+                    ExpectedConditions.or(
+                            ExpectedConditions.invisibilityOf(
+                                    approveButton
+                            ),
+                            ExpectedConditions.stalenessOf(
+                                    approveButton
+                            )
+                    )
+            );
+
+            ExtentTestListener.logStep(
+                    "Executive Cancel Approval Processing Completed"
+            );
+
+            // =====================================================
+            // Close Chrome
+            // =====================================================
+
+            if (webDriver != null) {
+
+                webDriver.quit();
+
+                ExtentTestListener.logStep(
+                        "Chrome Browser Closed"
+                );
+            }
+
+            webDriver = null;
+
+            // =====================================================
+            // Bring Utility App Back To Foreground
+            // =====================================================
+
+            if (driver != null) {
+
+                driver.activateApp(
+                        "com.smartsort.utilities"
+                );
+
+                ExtentTestListener.logStep(
+                        "Returned to Mobile Application"
+                );
+
+                // =================================================
+                // Mobile Session Debug
+                // =================================================
+
+                ExtentTestListener.logStep(
+                        "Mobile Session ID = "
+                                + driver.getSessionId()
+                );
+            }
 
         }
-        catch (Exception e)
-        {
-            ExtentTestListener.logStep("Executive Login Failed : " + e.getMessage());
-            throw new RuntimeException("Executive Login Failed", e);
+        catch (Exception e) {
+
+            // =====================================================
+            // Failure Log
+            // =====================================================
+
+            ExtentTestListener.logStep(
+                    "Executive Approval Flow Failed : "
+                            + e.getMessage()
+            );
+
+            // =====================================================
+            // Close Browser If Failure Occurs
+            // =====================================================
+
+            try {
+
+                if (webDriver != null) {
+
+                    webDriver.quit();
+
+                    webDriver = null;
+                }
+
+            }
+            catch (Exception ignored) {
+            }
+
+            // =====================================================
+            // Re-Throw Exception
+            // =====================================================
+
+            throw new RuntimeException(
+                    "Executive Approval Flow Failed",
+                    e
+            );
         }
     }
 }

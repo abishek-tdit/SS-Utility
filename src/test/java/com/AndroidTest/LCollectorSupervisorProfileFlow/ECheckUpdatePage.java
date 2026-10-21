@@ -24,6 +24,7 @@ public class ECheckUpdatePage extends BaseClassMobile {
         checkUpdate.click();
 
         ExtentTestListener.logStep("CHECK UPDATE clicked.");
+        driver.navigate().back();
         Thread.sleep(5000);
 
         ExtentTestListener.logStep("Waited 5 seconds. Latest version message should be displayed in mobile.");

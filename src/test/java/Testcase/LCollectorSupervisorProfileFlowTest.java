@@ -7,15 +7,15 @@ import org.testng.annotations.Test;
 
 public class LCollectorSupervisorProfileFlowTest extends BaseClassMobile {
 
-    @Test(priority = 1)
+    @Test(priority = 22)
     public void collectorSupervisorProfileFlow() throws Exception {
 
         //Charlesind     : 0512345600
 
-        //Login:
-        ALoginPage loginPage = new ALoginPage();
-        loginPage.login("0512345600",
-                        "Admin@194");
+//        //Login:
+//        ALoginPage loginPage = new ALoginPage();
+//        loginPage.login("0512345600",
+//                           "Admin@194");
 
         //Profile Click:
         BProfilePage profile = new BProfilePage();
@@ -33,10 +33,7 @@ public class LCollectorSupervisorProfileFlowTest extends BaseClassMobile {
         ECheckUpdatePage checkUpdatePage = new ECheckUpdatePage();
         checkUpdatePage.checkForUpdate();
 
-        //Logout:
-        FLogoutPage logoutPage = new FLogoutPage();
-        logoutPage.logoutFromDevice();
 
-        ExtentTestListener.logStep("✅ Collector Supervisor Login Flow Completed Successfully");
+        ExtentTestListener.logStep("Collector Supervisor Profile Flow Completed Successfully");
     }
 }

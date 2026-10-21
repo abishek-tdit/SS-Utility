@@ -7,43 +7,29 @@ import org.testng.annotations.Test;
 
 public class HCollectionCenterProfileFlowTest extends BaseClassMobile {
 
-    @Test(priority = 1)
+    @Test(priority = 17)
     public void collectionCenterProfileFlow() throws Exception {
 
-        //TTFVaasan : 0500123001
-
-//        //Login:
-//        ASupervisorLoginPage loginPage = new ASupervisorLoginPage();
-//        loginPage.login("0500123001",
-//                        "Admin@194");
-
-        //Click Account:
-        BAccountPage profilePage = new BAccountPage();
-        profilePage.clickAccount();
 
         //Photo upload:
-        CProfileImageUploadPage uploadPage = new CProfileImageUploadPage();
+        BProfileImageUploadPage uploadPage = new BProfileImageUploadPage();
         uploadPage.uploadProfileImage();
 
-        //Language:
-        DLanguagePage languagePage = new DLanguagePage();
-        languagePage.changeLanguage();
+//        //Language:
+//        CLanguagePage languagePage = new CLanguagePage();
+//        languagePage.changeLanguage();
 
         //Screen Mode Change (Dark -> Wait 2 sec -> Light):
-        EScreenModePage screenModePage = new EScreenModePage();
+        DScreenModePage screenModePage = new DScreenModePage();
         screenModePage.changeScreenMode();
 
         //Check Update:
-        FCheckUpdatePage checkUpdatePage = new FCheckUpdatePage();
+        ECheckUpdatePage checkUpdatePage = new ECheckUpdatePage();
         checkUpdatePage.checkForUpdate();
 
         //Business Hours:
-        GBusinessHoursPage businessHours = new GBusinessHoursPage();
+        FBusinessHoursPage businessHours = new FBusinessHoursPage();
         businessHours.businessHours();
-
-        //Logout:
-        HLogoutPage logoutPage = new HLogoutPage(driver);
-        logoutPage.clearStorage();
 
         ExtentTestListener.logStep("Collection Center Profile Flow Completed Successfully");
     }

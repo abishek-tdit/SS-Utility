@@ -45,6 +45,7 @@ public class ELogoutSupervisorPage extends BaseClassMobile {
         Thread.sleep(1000);
 
         // Click Logout from Device
+        scrollDown();
         WebElement logoutDevice = driver.findElement(
                 AppiumBy.accessibilityId("Logout from Device")
         );

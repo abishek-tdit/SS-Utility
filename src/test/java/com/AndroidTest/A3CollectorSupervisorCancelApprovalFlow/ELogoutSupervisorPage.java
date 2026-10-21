@@ -56,15 +56,15 @@ public class ELogoutSupervisorPage extends BaseClassMobile {
         // Click Logout Popup
         Thread.sleep(3000);
 
-            WebElement logoutBtn = wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(
-                            AppiumBy.xpath("//android.widget.Button[@content-desc='logout']")));
+        WebElement logoutBtn = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        AppiumBy.xpath("//android.widget.Button[@content-desc='logout']")));
 
-            driver.executeScript(
-                    "mobile: clickGesture",
-                    java.util.Map.of(
-                            "elementId",
-                            ((org.openqa.selenium.remote.RemoteWebElement) logoutBtn).getId()));
+        driver.executeScript(
+                "mobile: clickGesture",
+                java.util.Map.of(
+                        "elementId",
+                        ((org.openqa.selenium.remote.RemoteWebElement) logoutBtn).getId()));
 
         ExtentTestListener.logStep("Logout Clicked");
 

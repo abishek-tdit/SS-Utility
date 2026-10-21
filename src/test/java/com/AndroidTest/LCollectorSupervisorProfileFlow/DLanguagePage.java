@@ -5,16 +5,48 @@ import Base.ExtentTestListener;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Pause;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.Collections;
 
 public class DLanguagePage extends BaseClassMobile {
 
     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(40));
 
     public void changeLanguage() throws InterruptedException {
+
+        // Locate Profile
+        WebElement profile = driver.findElement(
+                AppiumBy.accessibilityId("Profile"));
+
+        // Perform Touch Action
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence tap = new Sequence(finger, 1);
+
+        tap.addAction(finger.createPointerMove(
+                Duration.ZERO,
+                PointerInput.Origin.fromElement(profile),
+                10,
+                10));
+
+        tap.addAction(finger.createPointerDown(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        tap.addAction(new Pause(finger, Duration.ofMillis(300)));
+
+        tap.addAction(finger.createPointerUp(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        driver.perform(Collections.singletonList(tap));
+
+        Thread.sleep(5000);
+
+        ExtentTestListener.logStep("Profile Click Action Completed.");
 
         // Scroll Down
         ExtentTestListener.logStep("Scrolling Down...");

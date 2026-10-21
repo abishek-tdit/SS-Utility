@@ -1,7 +1,7 @@
 package com.AndroidTest.B3CollectorSupervisorRescheduleApprovalFlow;
 
 import Base.ExtentTestListener;
-import Utility.BOrderDataReschedule;
+import utilities.DOrderDataReschedule;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -62,7 +62,8 @@ public class CLoginWebExecutivePage {
 
             ExtentTestListener.logStep("Executive Login Successful");
 
-            // Wait for page to load after login
+
+            // SOE Reschedule Approval
             WebElement rescheduleMenu = wait.until(
                     ExpectedConditions.elementToBeClickable(
                             By.xpath("//span[normalize-space()='SOE Reschedule Approval']")));
@@ -84,7 +85,7 @@ public class CLoginWebExecutivePage {
 
             //
             String approveXpath =
-                    "//tr[td[contains(normalize-space(),'" + BOrderDataReschedule.orderNumberReschedule + "')]]" +
+                    "//tr[td[contains(normalize-space(),'" + DOrderDataReschedule.orderNumberReschedule + "')]]" +
                             "//i[contains(@class,'approve-icon')]";
 
             WebElement approveIcon = wait.until(
@@ -92,7 +93,7 @@ public class CLoginWebExecutivePage {
 
             approveIcon.click();
 
-            ExtentTestListener.logStep("Approve icon clicked for Order : " + BOrderDataReschedule.orderNumberReschedule);
+            ExtentTestListener.logStep("Approve icon clicked for Order : " + DOrderDataReschedule.orderNumberReschedule);
             Thread.sleep(2000);
 
             //reason dropdown
@@ -126,7 +127,7 @@ public class CLoginWebExecutivePage {
 
             ExtentTestListener.logStep("Final Approval Completed");
 
-            Thread.sleep(3000);
+            Thread.sleep(30000);
 
             // Close Chrome only
             webDriver.quit();

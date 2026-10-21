@@ -5,18 +5,19 @@
     </listeners>
     <test name="SmartSortUtilityFlowTest">
         <classes>
-<!--====================================================================================================-->
-<!--                                 COLLECTOR                                                          -->
-<!--====================================================================================================-->
-<!--CANCEL  APPROVAL-->
+<!--&lt;!&ndash;====================================================================================================&ndash;&gt;-->
+<!--&lt;!&ndash;                                       COLLECTOR                                                        &ndash;&gt;-->
+<!--&lt;!&ndash;====================================================================================================&ndash;&gt;-->
+<!--&lt;!&ndash;CANCEL  APPROVAL&ndash;&gt;-->
 <!--            <class name="Testcase.A1RequestorOrderPlacingFlowTest"/>-->
 <!--            <class name="Testcase.A2CollectorCancellingRequestorsOrderFlowTest"/>-->
 <!--            <class name="Testcase.A3CollectorSupervisorCancelApprovalFlowTest"/>-->
-<!--RESCHEDULE ORDER-->
+<!--            <class name="Testcase.A4CollectorCancelVerificationFlowTest"/>-->
+<!--&lt;!&ndash;RESCHEDULE ORDER&ndash;&gt;-->
 <!--            <class name="Testcase.B1RequestorOrderPlacingFlowTest"/>-->
 <!--            <class name="Testcase.B2CollectorRescheduleOrderRequestFlowTest"/>-->
-            <class name="Testcase.B3CollectorSupervisorRescheduleApprovalFlowTest"/>
-            <class name="Testcase.B4CollectorRescheduleVerificationFlowTest"/>
+<!--            <class name="Testcase.B3CollectorSupervisorRescheduleApprovalFlowTest"/>-->
+<!--            <class name="Testcase.B4CollectorRescheduleVerificationFlowTest"/>-->
 <!--&lt;!&ndash;PROFILE FLOWS&ndash;&gt;-->
 <!--            <class name="Testcase.CCollectorProfileFlowTest"/>-->
 <!--&lt;!&ndash;NOTIFICATION FLOWS&ndash;&gt;-->
@@ -27,36 +28,33 @@
 <!--            <class name="Testcase.E3CollectorSmartBotRaiseTicketManagementFlowTest"/>-->
 <!--&lt;!&ndash;CUSTOMER CARE  FLOWS&ndash;&gt;-->
 <!--            <class name="Testcase.FCollectorCustomerCareFlowTest"/>-->
-
-<!--====================================================================================================-->
-<!--                              COLLECTOR CENTER                                                      -->
-<!--====================================================================================================-->
-<!--COLLECTION CENTER DIRECT REQUESTOR REGISTRATION-->
+<!--&lt;!&ndash;====================================================================================================&ndash;&gt;-->
+<!--&lt;!&ndash;                                  COLLECTOR CENTER                                                      &ndash;&gt;-->
+<!--&lt;!&ndash;====================================================================================================&ndash;&gt;-->
+<!--&lt;!&ndash;COLLECTION CENTER DIRECT REQUESTOR REGISTRATION&ndash;&gt;-->
 <!--            <class name="Testcase.G1CollectionCenterDirectRequestorRegistrationFlowTest"/>-->
 <!--            <class name="Testcase.G2ArabicCollectionCenterDirectRequestorRegistrationFlowTest"/>-->
-<!--COLLECTION CENTER PROFILE FLOWS-->
+<!--&lt;!&ndash;COLLECTION CENTER PROFILE FLOWS&ndash;&gt;-->
 <!--            <class name="Testcase.HCollectionCenterProfileFlowTest"/>-->
-<!--COLLECTION CENTER NOTIFICATION FLOWS-->
+<!--&lt;!&ndash;COLLECTION CENTER NOTIFICATION FLOWS&ndash;&gt;-->
 <!--            <class name="Testcase.ICollectionCenterNotificationValidationFlowTest"/>-->
-<!--COLLECTOR CENTER SMART-BOT CHAT  RAISE TICKET FLOWS-->
+<!--&lt;!&ndash;COLLECTOR CENTER SMART-BOT CHAT  RAISE TICKET FLOWS&ndash;&gt;-->
 <!--            <class name="Testcase.J1CollectionCenterSmartBotChatFlowTest"/>-->
 <!--            <class name="Testcase.J2CollectionCenterSmartBotRaiseTicketManagementFlowTest"/>-->
-<!--COLLECTOR CENTER CUSTOMER CARE  FLOWS-->
+<!--&lt;!&ndash;COLLECTOR CENTER CUSTOMER CARE  FLOWS&ndash;&gt;-->
 <!--            <class name="Testcase.KCollectionCenterCustomerCareFlowTest"/>-->
-
 <!--====================================================================================================-->
-<!--                           COLLECTOR  SUPERVISOR                                                    -->
+<!--                                 COLLECTOR  SUPERVISOR                                                    -->
 <!--====================================================================================================-->
 <!-- PROFILE FLOWS-->
-<!--            <class name="Testcase.LCollectorSupervisorProfileFlowTest"/>-->
+            <class name="Testcase.LCollectorSupervisorProfileFlowTest"/>
 <!--SUPERVISOR NOTIFICATION FLOWS-->
-<!--            <class name="Testcase.MCollectorSupervisorNotificationValidationFlowTest"/>-->
+            <class name="Testcase.MCollectorSupervisorNotificationValidationFlowTest"/>
 <!--SUPERVISOR SMART-BOT CHAT  RAISE TICKET FLOWS-->
-<!--            <class name="Testcase.N1SupervisorSmartBotChatFlowTest"/>-->
-<!--            <class name="Testcase.N2SupervisorSmartBotRaiseTicketManagementFlowTest"/>-->
+            <class name="Testcase.N1SupervisorSmartBotChatFlowTest"/>
+            <class name="Testcase.N2SupervisorSmartBotRaiseTicketManagementFlowTest"/>
 <!--SUPERVISOR CUSTOMER CARE  FLOWS-->
-<!--            <class name="Testcase.OCollectorSupervisorCustomerCareFlowTest"/>-->
-
+            <class name="Testcase.OCollectorSupervisorCustomerCareFlowTest"/>
 <!--====================================================================================================-->
         </classes>
     </test>

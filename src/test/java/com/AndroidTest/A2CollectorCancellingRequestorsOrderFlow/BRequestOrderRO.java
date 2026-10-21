@@ -2,7 +2,7 @@ package com.AndroidTest.A2CollectorCancellingRequestorsOrderFlow;
 
 import Base.BaseClassMobile;
 import Base.ExtentTestListener;
-import Utility.AOrderDataDoorPickup;
+import utilities.COrderDataDoorPickup;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -30,7 +30,7 @@ public class BRequestOrderRO extends BaseClassMobile {
 //============================================================================================================//
 
         //Click ORDER NO
-        String orderNumber = AOrderDataDoorPickup.orderNumberDoorPickup;
+        String orderNumber = COrderDataDoorPickup.orderNumberDoorPickup;
         try {
             WebElement order = driver.findElement(
                     AppiumBy.androidUIAutomator(

@@ -10,7 +10,7 @@ public class A3CollectorSupervisorCancelApprovalFlowTest extends BaseClassMobile
     @Test(priority = 3)
     public void cancelApprovalCollectorSupervisorFlow() throws Exception {
 
-        //Charlesind     : 0512345600 Supervisor
+        //Charles     : 0512345600 Supervisor
 
         //Login:
         ASupervisorLoginPage loginPage = new ASupervisorLoginPage();
@@ -26,15 +26,18 @@ public class A3CollectorSupervisorCancelApprovalFlowTest extends BaseClassMobile
         // Launch Chrome
         CLoginWebExecutivePage executiveLogin = new CLoginWebExecutivePage();
         executiveLogin.loginExecutive(
-                "SOEQA",
-                "SOEQA");
+                "SOEApprovals",
+                "Admin@194");
 
-        //Order History:
-        DOrderHistoryPage.openCancelledOrderDetails();
+        // Order History → Cancel Orders → Saved Order → View Details
+        DOrderHistoryPage orderHistoryPage = new DOrderHistoryPage();
+        orderHistoryPage.verifyCancelledOrderApproval();
+
+        ExtentTestListener.logStep( "Collector Supervisor Cancel Approval Flow Completed Successfully");
 
         // Logout Supervisor:
-        ELogoutSupervisorPage logout = new ELogoutSupervisorPage();
-        logout.logoutSupervisor();
+        ELogoutSupervisorPage logoutPage = new ELogoutSupervisorPage();
+        logoutPage.logoutSupervisor();
 
         ExtentTestListener.logStep("Cancel Approval Collector Supervisor Flow Completed");
     }

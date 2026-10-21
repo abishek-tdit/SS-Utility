@@ -1,163 +1,228 @@
 package com.AndroidTest.B1RequestorOrderPlacingFlow;
 
-import Base.BasePage;
-import Base.ExtentTestListener;
+import Base.BaseClassMobile;
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
-import java.util.Map;
 
-public class DSlotPage extends BasePage {
+public class DSlotPage extends BaseClassMobile {
 
-    //=========================================================
-    // Constructor
-    //=========================================================
+    private final WebDriverWait wait =
+            new WebDriverWait(driver, Duration.ofSeconds(20));
 
-    public DSlotPage(AndroidDriver driver) {
-        super(driver);
-    }
 
-    //=========================================================
-    // Locators
-    //=========================================================
+    // =========================================================
+    // LOCATORS
+    // =========================================================
+    private final By mixedMaterials = AppiumBy.accessibilityId("Mixed-Materials");
+    private final By availableSlots = AppiumBy.xpath
+            ("//android.widget.ImageView[contains(@content-desc,'AM') or contains(@content-desc,'PM')]");
 
-    private final By SELECT_SLOT =
-            AppiumBy.accessibilityId("Select Slot");
+    private final By confirmOrder =
+            AppiumBy.accessibilityId("Confirm Order");
 
-    private final By CONTINUE =
-            AppiumBy.accessibilityId("Continue");
-
-    private final By CONFIRM =
-            AppiumBy.accessibilityId("Confirm");
-
-    private final By OK =
+    // =========================================================
+    // OK
+    // =========================================================
+    private final By okButton =
             AppiumBy.accessibilityId("OK");
 
-    //=========================================================
-    // Select Slot
-    //=========================================================
 
-    public void selectSlot() throws InterruptedException {
+    // =========================================================
+    // SELECT MATERIAL CATEGORY
+    // =========================================================
+    public void selectMaterialCategory() {
 
-        Thread.sleep(3000);
+        System.out.println("==============================================");
+        System.out.println("Waiting for Material Category...");
+        System.out.println("==============================================");
 
-        // Wait for Select Slot button
-        scrollDown();
-        WebElement selectSlotBtn = wait.until(
+        WebElement material = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Select Slot")
+                        mixedMaterials
                 )
         );
 
+        System.out.println("Mixed-Materials found");
 
-        // Click using clickGesture
-        driver.executeScript(
-                "mobile: clickGesture",
-                Map.of(
-                        "elementId",
-                        ((RemoteWebElement) selectSlotBtn).getId()
-                )
+        material.click();
+
+        System.out.println(
+                "PASS : Mixed-Materials selected successfully"
         );
+    }
 
-        ExtentTestListener.logStep("Select Slot Clicked");
 
-        if (ExtentTestListener.getTest() != null) {
-            ExtentTestListener.getTest().pass("Clicked Select Slot");
-        }
+    // =========================================================
+    // CLICK FIRST AVAILABLE SLOT
+    // =========================================================
+    public void clickFirstAvailableSlot() {
 
-        try {
-            Thread.sleep(3000);
-        } catch (Exception ignored) {
-        }
+        scrollDown();
 
-        boolean slotSelected = false;
+        System.out.println("==============================================");
+        System.out.println("Searching for First Available Slot...");
+        System.out.println("==============================================");
 
-        for (int retry = 1; retry <= 5 && !slotSelected; retry++) {
+        for (int attempt = 1; attempt <= 5; attempt++) {
 
-            List<WebElement> slots = driver.findElements(
-                    AppiumBy.xpath(
-                            "//android.view.View[contains(@content-desc,'AM') or contains(@content-desc,'PM')]"
-                    )
+            List<WebElement> slots =
+                    driver.findElements(availableSlots);
+
+            System.out.println(
+                    "Attempt " + attempt +
+                            " | Slot Elements Found : " +
+                            slots.size()
             );
-
-            ExtentTestListener.logStep("Slots Found : " + slots.size());
 
             for (WebElement slot : slots) {
 
                 try {
 
-                    String slotName = slot.getAttribute("content-desc");
+                    if (!slot.isDisplayed() ||
+                            !slot.isEnabled()) {
+                        continue;
+                    }
 
-                    driver.executeScript(
-                            "mobile: clickGesture",
-                            Map.of(
-                                    "elementId",
-                                    ((RemoteWebElement) slot).getId()
-                            )
+                    String slotText =
+                            slot.getAttribute("content-desc");
+
+                    if (slotText == null ||
+                            slotText.trim().isEmpty()) {
+                        continue;
+                    }
+
+                    slotText = slotText.trim();
+
+                    System.out.println(
+                            "Available Slot Found : " +
+                                    slotText
                     );
 
-                    ExtentTestListener.logStep("Trying Slot : " + slotName);
+                    wait.until(driver ->
+                            slot.isDisplayed() &&
+                                    slot.isEnabled()
+                    );
 
-                    Thread.sleep(2500);
+                    System.out.println(
+                            "Clicking Slot : " +
+                                    slotText
+                    );
 
-                    List<WebElement> continueButtons =
-                            driver.findElements(CONTINUE);
+                    slot.click();
 
-                    if (!continueButtons.isEmpty() &&
-                            continueButtons.get(0).isDisplayed() &&
-                            continueButtons.get(0).isEnabled()) {
+                    System.out.println(
+                            "PASS : Slot clicked successfully : " +
+                                    slotText
+                    );
 
-                        ExtentTestListener.logStep("Selected Slot : " + slotName);
-
-                        slotSelected = true;
-                        break;
-                    }
+                    return;
 
                 } catch (Exception e) {
 
-                    ExtentTestListener.logStep("Unable to select slot. Trying next.");
-
+                    System.out.println(
+                            "Unable to click slot : " +
+                                    e.getMessage()
+                    );
                 }
             }
 
-            if (!slotSelected) {
+            if (attempt < 5) {
 
-                ExtentTestListener.logStep("Retrying Slot Selection : " + retry);
+                System.out.println(
+                        "No usable slot on current screen."
+                );
 
-                try {
-                    Thread.sleep(1000);
-                } catch (Exception ignored) {
-                }
+                scrollDown();
+
+                System.out.println(
+                        "Scrolled down - Attempt " +
+                                attempt
+                );
             }
         }
 
-        if (!slotSelected) {
-            throw new RuntimeException("No Available Slot Could Be Selected");
-        }
+        throw new RuntimeException(
+                "ERROR : No available AM/PM slot was found"
+        );
+    }
 
-        click(CONTINUE);
 
-        if (ExtentTestListener.getTest() != null) {
-            ExtentTestListener.getTest().pass("Clicked Continue");
-        }
+    // =========================================================
+    // CONFIRM ORDER
+    // =========================================================
+    public void clickConfirmOrder() {
 
-        click(CONFIRM);
+        System.out.println(
+                "Waiting for Confirm Order..."
+        );
 
-        if (ExtentTestListener.getTest() != null) {
-            ExtentTestListener.getTest().pass("Clicked Confirm");
-        }
+        WebElement confirm = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        confirmOrder
+                )
+        );
 
-        click(OK);
+        System.out.println(
+                "Confirm Order is visible and ready"
+        );
 
-        ExtentTestListener.logStep("Final OK Button Clicked");
+        confirm.click();
 
-        if (ExtentTestListener.getTest() != null) {
-            ExtentTestListener.getTest().pass("Final OK Button Clicked");
-        }
+        System.out.println(
+                "PASS : Confirm Order clicked"
+        );
+    }
+
+
+    // =========================================================
+    // OK POPUP
+    // =========================================================
+    public void clickOKPopup() {
+
+        System.out.println(
+                "Waiting for OK popup..."
+        );
+
+        WebElement ok = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        okButton
+                )
+        );
+
+        ok.click();
+
+        System.out.println(
+                "PASS : OK popup clicked"
+        );
+    }
+
+
+    // =========================================================
+    // COMPLETE SLOT FLOW
+    // =========================================================
+    public void selectSlotConfirmAndOK() {
+
+        System.out.println("==============================================");
+        System.out.println("Slot Selection Flow Started");
+        System.out.println("==============================================");
+
+        // 1. Select first available slot
+        clickFirstAvailableSlot();
+
+        // 2. Confirm Order
+        clickConfirmOrder();
+
+        // 3. OK Popup
+        clickOKPopup();
+
+        System.out.println("==============================================");
+        System.out.println("Slot Selection Flow Completed");
+        System.out.println("==============================================");
     }
 }

@@ -8,17 +8,18 @@ import org.openqa.selenium.By;
 
 public class ALoginPage extends BasePage {
 
-
     // Constructor
     public ALoginPage(AndroidDriver driver) {
-
         super(driver);
     }
 
+    // =========================================================
+    // LOCATORS
+    // =========================================================
 
-    // Locators
-    private final By LOGIN_HOME =
-            AppiumBy.accessibilityId("Log in");
+    // New locator
+    private final By I_HAVE_ACCOUNT =
+            AppiumBy.accessibilityId("I have an Account");
 
     private final By MOBILE =
             By.xpath("(//android.widget.EditText)[1]");
@@ -30,27 +31,37 @@ public class ALoginPage extends BasePage {
             AppiumBy.accessibilityId("LOGIN");
 
 
-    // Login
+    // =========================================================
+    // LOGIN
+    // =========================================================
+
     public void login(String mobileNo, String passwordText) {
 
-        click(LOGIN_HOME);
+        // Click "I have an Account"
+        click(I_HAVE_ACCOUNT);
 
-        ExtentTestListener.logStep("Log In Button Clicked");
+        ExtentTestListener.logStep("I Have an Account Button Clicked");
 
         if (ExtentTestListener.getTest() != null) {
-            ExtentTestListener.getTest().pass("Log in button clicked");
+            ExtentTestListener.getTest().pass(
+                    "I Have an Account button clicked"
+            );
         }
 
+        // Enter Mobile Number
         sendKeys(MOBILE, mobileNo);
 
         ExtentTestListener.logStep("Mobile Number Entered");
 
+        // Enter Password
         sendKeys(PASSWORD, passwordText);
 
         ExtentTestListener.logStep("Password Entered");
 
+        // Hide Keyboard
         hideKeyboard();
 
+        // Click Login
         click(LOGIN);
 
         ExtentTestListener.logStep("Login Button Clicked");

@@ -2,7 +2,7 @@ package com.AndroidTest.A3CollectorSupervisorCancelApprovalFlow;
 
 import Base.BaseClassMobile;
 import Base.ExtentTestListener;
-import Utility.AOrderDataDoorPickup;
+import utilities.COrderDataDoorPickup;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -53,7 +53,7 @@ public class BCancelApprovalPage extends BaseClassMobile {
 
 
         // Click Approve Cancel
-        String orderNumber = AOrderDataDoorPickup.orderNumberDoorPickup;
+        String orderNumber = COrderDataDoorPickup.orderNumberDoorPickup;
 
         driver.findElement(
                 AppiumBy.xpath(

@@ -6,45 +6,32 @@ import com.AndroidTest.E1CollectorChatWithSupervisorFlow.*;
 import org.testng.annotations.Test;
 public class E1CollectorChatWithSupervisorFlowTest extends BaseClassMobile {
 
-    @Test(priority = 1)
-    public void ALoginPage() throws Exception {
-
-        //Abi  : 0578907890
-        //TDIT : 0500000654
-
-        //Login:
-        ACollectorLoginPage1 loginPage1 = new ACollectorLoginPage1();
-        loginPage1.login("0500000654",
-                         "Admin@194");
+    @Test(priority = 11)
+    public void CollectorChatSupervisor() throws Exception {
 
         //Chat Supervisor:
-        BChatSupervisorPage chatPage = new BChatSupervisorPage();
+        AChatSupervisorPage chatPage = new AChatSupervisorPage();
         chatPage.chatWithSupervisor();
 
         //Logout Collector:
-        CLogoutCollectorPage logoutPage = new CLogoutCollectorPage(driver);
+        BLogoutCollectorPage logoutPage = new BLogoutCollectorPage(driver);
         logoutPage.clearStorage();
 
-        //Charlesind     : 0512345600
         //Supervisor Login:
-        DSupervisorLoginPage loginPage2 = new DSupervisorLoginPage();
-        loginPage2.login("0512345600",
-                         "Admin@194");
+        CSupervisorLoginPage loginPage2 = new CSupervisorLoginPage();
+        loginPage2.login("0512345600", "Admin@194");
 
         //Open Collector Chat (Charelsind):
-        EChatCollectorPage page = new EChatCollectorPage();
+        DChatCollectorPage page = new DChatCollectorPage();
         page.scrollToViewTeamPerformance();
 
         //Logout:
-        FLogoutSupervisorPage logout = new FLogoutSupervisorPage();
+        ELogoutSupervisorPage logout = new ELogoutSupervisorPage();
         logout.logoutFromDevice();
 
-        //Abi  : 0578907890
-        //TDIT : 0500000654
         //Collector Login verify
-        GCollectorLoginChatCheckPage loginPage = new GCollectorLoginChatCheckPage();
-        loginPage.login("0500000654",
-                        "Admin@194");
+        FCollectorLoginChatCheckPage loginPage = new FCollectorLoginChatCheckPage();
+        loginPage.login("0500055447", "Admin@194");
 
         ExtentTestListener.logStep("Chat Supervisor Flow Completed Successfully");
     }

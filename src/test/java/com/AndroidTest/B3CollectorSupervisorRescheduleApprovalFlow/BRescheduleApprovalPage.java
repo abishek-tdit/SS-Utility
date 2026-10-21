@@ -2,14 +2,12 @@ package com.AndroidTest.B3CollectorSupervisorRescheduleApprovalFlow;
 
 import Base.BaseClassMobile;
 import Base.ExtentTestListener;
-import Utility.BOrderDataReschedule;
+import utilities.DOrderDataReschedule;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -20,7 +18,10 @@ public class BRescheduleApprovalPage extends BaseClassMobile {
 
     public void openRescheduleOrders() throws Exception {
 
-        // Click Request Orders
+        // =========================================================
+        // CLICK REQUEST ORDERS
+        // =========================================================
+
         WebElement requestOrders = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.accessibilityId("Request Orders")));
@@ -29,26 +30,29 @@ public class BRescheduleApprovalPage extends BaseClassMobile {
 
         ExtentTestListener.logStep("Request Orders clicked");
 
-        Thread.sleep(2000);
+        // =========================================================
+        // CLICK RESCHEDULE TAB
+        // =========================================================
 
-        // Click Reschedule Tab
         WebElement rescheduleTab = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        AppiumBy.xpath("//android.view.View[contains(@content-desc,'Reschedule')]")));
+                        AppiumBy.xpath(
+                                "//android.view.View[contains(@content-desc,'Reschedule')]")));
 
         rescheduleTab.click();
 
         ExtentTestListener.logStep("Reschedule Tab clicked");
 
-        Thread.sleep(2000);
+        // =========================================================
+        // SCROLL DOWN
+        // =========================================================
 
-        // Scroll down a little
         driver.executeScript(
                 "mobile: scrollGesture",
-                java.util.Map.of(
+                Map.of(
                         "left", 100,
                         "top", 300,
-                        "width", 800,
+                        "width", 500,
                         "height", 1000,
                         "direction", "down",
                         "percent", 0.35
@@ -57,13 +61,21 @@ public class BRescheduleApprovalPage extends BaseClassMobile {
 
         ExtentTestListener.logStep("Scrolled down");
 
-        Thread.sleep(1500);
+        // =========================================================
+        // GET ORDER NUMBER
+        // =========================================================
 
-        // Click Confirm for the created order
-        String orderNumber = BOrderDataReschedule.orderNumberReschedule;
+        String orderNumber =
+                DOrderDataReschedule.orderNumberReschedule;
+
+        // =========================================================
+        // CLICK CONFIRM FOR ORDER
+        // =========================================================
 
         By confirmLocator = AppiumBy.xpath(
-                "//android.view.View[contains(@content-desc,'" + orderNumber + "')]//android.view.View[@content-desc='Confirm']"
+                "//android.view.View[contains(@content-desc,'"
+                        + orderNumber
+                        + "')]//android.view.View[@content-desc='Confirm']"
         );
 
         WebElement confirmBtn = wait.until(
@@ -71,92 +83,164 @@ public class BRescheduleApprovalPage extends BaseClassMobile {
 
         confirmBtn.click();
 
-        ExtentTestListener.logStep("Confirm clicked for Order : " + orderNumber);
+        ExtentTestListener.logStep(
+                "Confirm clicked for Order : " + orderNumber);
 
+        // =========================================================
+        // SELECT COLLECTOR
+        // =========================================================
 
-        // Click Select Collector dropdown
-        By collectorBtn = AppiumBy.xpath("//android.widget.Button[@content-desc='Select Collector']");
+        By collectorBtn =
+                AppiumBy.xpath(
+                        "//android.widget.Button[@content-desc='Select Collector']");
 
-        new WebDriverWait(driver, Duration.ofSeconds(20))
-                .until(ExpectedConditions.visibilityOfElementLocated(collectorBtn));
+        WebElement selectCollector = wait.until(
+                ExpectedConditions.elementToBeClickable(collectorBtn));
 
-        new WebDriverWait(driver, Duration.ofSeconds(20))
-                .until(ExpectedConditions.elementToBeClickable(collectorBtn));
-
-        driver.findElement(collectorBtn).click();
+        selectCollector.click();
 
         ExtentTestListener.logStep("Select Collector Clicked");
 
-        // Select Collector - Rahul
+        // =========================================================
+        // SELECT COLLECTOR - RAHUU
+        // =========================================================
+
         WebElement collector = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Rahul")));
+                        AppiumBy.accessibilityId("Rahuu")));
 
         collector.click();
 
-        ExtentTestListener.logStep("Collector selected : Rahul");
+        ExtentTestListener.logStep(
+                "Collector selected : Rahuu");
 
-        // Wait until the dropdown disappears before proceeding
-        wait.until(ExpectedConditions.invisibilityOf(collector));
+        // Wait for collector dropdown to disappear
+        try {
+            wait.until(ExpectedConditions.invisibilityOf(collector));
+        } catch (Exception ignored) {
+            // Dropdown may already be closed
+        }
 
-        // Click Select Date dropdown
+        // =========================================================
+        // CLICK SELECT DATE
+        // =========================================================
+
         WebElement selectDate = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        AppiumBy.xpath("(//android.view.View[@content-desc='Select Date'])[2]")));
+                        AppiumBy.xpath(
+                                "(//android.view.View[@content-desc='Select Date'])[2]")));
 
         selectDate.click();
 
-        ExtentTestListener.logStep("Select Date dropdown clicked");
+        ExtentTestListener.logStep(
+                "Select Date dropdown clicked");
 
-        // Tomorrow's date
+        // =========================================================
+        // CALCULATE TOMORROW'S DATE
+        // =========================================================
+
         LocalDate tomorrow = LocalDate.now().plusDays(1);
 
-        // Format:
         DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("d, EEEE, MMMM d, yyyy", Locale.ENGLISH);
+                DateTimeFormatter.ofPattern(
+                        "d, EEEE, MMMM d, yyyy",
+                        Locale.ENGLISH);
 
-        String tomorrowDesc = tomorrow.format(formatter);
+        String tomorrowDesc =
+                tomorrow.format(formatter);
 
-        ExtentTestListener.logStep("Selecting Date : " + tomorrowDesc);
+        DOrderDataReschedule.scheduleDate =
+                tomorrowDesc;
 
-        WebElement nextDay = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId(tomorrowDesc)));
+        ExtentTestListener.logStep(
+                "Selecting Date : " + tomorrowDesc);
 
-        nextDay.click();
-        ExtentTestListener.logStep("Next day date selected");
-        Thread.sleep(500);
+        // =========================================================
+        // SELECT TOMORROW'S DATE
+        // =========================================================
 
-        // Wait until OK button becomes clickable
+        WebElement nextDay = findAndClickCalendarDate(tomorrowDesc);
+
+        if (nextDay == null) {
+
+            ExtentTestListener.logStep(
+                    "Date not found in calendar : " + tomorrowDesc);
+
+            throw new TimeoutException(
+                    "Unable to find calendar date : " + tomorrowDesc);
+        }
+
+        ExtentTestListener.logStep(
+                "Date selected successfully : " + tomorrowDesc);
+
+        // Small wait for calendar selection to update
+        waitForShortDuration(500);
+
+        // =========================================================
+        // CLICK OK
+        // =========================================================
+
         WebElement okBtn = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.accessibilityId("OK")));
 
         okBtn.click();
 
-        ExtentTestListener.logStep("OK button clicked");
+        ExtentTestListener.logStep(
+                "OK button clicked");
 
-        // Wait until calendar closes
-        wait.until(ExpectedConditions.invisibilityOf(okBtn));
+        // =========================================================
+        // WAIT FOR CALENDAR TO CLOSE
+        // =========================================================
 
-        //slot
+        try {
+            wait.until(
+                    ExpectedConditions.invisibilityOfElementLocated(
+                            AppiumBy.accessibilityId("OK")));
+        } catch (Exception ignored) {
+            // Popup may already be closed
+        }
+
+        // =========================================================
+        // SELECT FIRST AVAILABLE TIME SLOT
+        // =========================================================
+
         List<WebElement> timeSlots = driver.findElements(
                 AppiumBy.xpath(
-                        "//android.view.View[@content-desc='Scheduled Slot']/following-sibling::android.view.View[1]//android.view.View[@clickable='true']"
+                        "//android.view.View[" +
+                                "starts-with(@content-desc,'Slot ') " +
+                                "and @clickable='true' " +
+                                "and @enabled='true'" +
+                                "]"
                 )
         );
 
         if (!timeSlots.isEmpty()) {
+
             WebElement firstSlot = timeSlots.get(0);
 
-            String time = firstSlot.getAttribute("content-desc");
+            String slotName =
+                    firstSlot.getAttribute("content-desc");
+
+            DOrderDataReschedule.scheduleTime =
+                    slotName;
 
             firstSlot.click();
 
-            ExtentTestListener.logStep("Selected Time Slot : " + time);
+            ExtentTestListener.logStep(
+                    "Selected First Available Time Slot : "
+                            + DOrderDataReschedule.scheduleTime);
+
+        } else {
+
+            ExtentTestListener.logStep(
+                    "No Available Time Slot Found");
         }
 
-        // Scroll down to Reason section
+        // =========================================================
+        // SCROLL TO REASON SECTION
+        // =========================================================
+
         driver.executeScript(
                 "mobile: scrollGesture",
                 Map.of(
@@ -169,46 +253,307 @@ public class BRescheduleApprovalPage extends BaseClassMobile {
                 )
         );
 
-        ExtentTestListener.logStep("Scrolled down to Reason section");
+        ExtentTestListener.logStep(
+                "Scrolled down to Reason section");
 
-        // Click Select Reason dropdown
+        // =========================================================
+        // SELECT REASON
+        // =========================================================
+
         WebElement selectReason = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.accessibilityId("Select Reason")));
 
         selectReason.click();
 
-        ExtentTestListener.logStep("Select Reason dropdown clicked");
+        ExtentTestListener.logStep(
+                "Select Reason dropdown clicked");
 
-        // Select Reason - Assign to another Collector
+        // =========================================================
+        // SELECT ASSIGN TO ANOTHER COLLECTOR
+        // =========================================================
+
         WebElement reason = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Assign to another Collector")));
+                        AppiumBy.accessibilityId(
+                                "Assign to another Collector")));
 
         reason.click();
 
-        ExtentTestListener.logStep("Reason selected : Assign to another Collector");
+        ExtentTestListener.logStep(
+                "Reason selected : Assign to another Collector");
 
         // Wait for dropdown to close
-        wait.until(ExpectedConditions.invisibilityOf(reason));
+        try {
+            wait.until(
+                    ExpectedConditions.invisibilityOf(reason));
+        } catch (Exception ignored) {
+            // Dropdown may already be closed
+        }
 
-        // Click Confirm Reschedule
+        // =========================================================
+        // LOG SAVED DATA
+        // =========================================================
+
+        ExtentTestListener.logStep(
+                "SAVED RESCHEDULE DATA -> Order: "
+                        + DOrderDataReschedule.orderNumberReschedule
+                        + " | Date: "
+                        + DOrderDataReschedule.scheduleDate
+                        + " | Time: "
+                        + DOrderDataReschedule.scheduleTime);
+
+        // =========================================================
+        // CLICK CONFIRM RESCHEDULE
+        // =========================================================
+
         WebElement confirmReschedule = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        AppiumBy.accessibilityId("Confirm Reschedule")));
+                        AppiumBy.accessibilityId(
+                                "Confirm Reschedule")));
 
         confirmReschedule.click();
 
-        ExtentTestListener.logStep("Confirm Reschedule clicked");
+        ExtentTestListener.logStep(
+                "Confirm Reschedule clicked");
 
-        // Wait for OK popup
+        // =========================================================
+        // FINAL OK POPUP
+        // =========================================================
+
         WebElement finalOkBtn = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.accessibilityId("OK")));
 
         finalOkBtn.click();
 
-        ExtentTestListener.logStep("Reschedule completed successfully - OK popup clicked");
+        ExtentTestListener.logStep(
+                "Reschedule completed successfully - OK popup clicked");
+    }
 
+
+    // =============================================================
+    // FIND AND CLICK CALENDAR DATE
+    // =============================================================
+
+    private WebElement findAndClickCalendarDate(String dateText) {
+
+        // ---------------------------------------------------------
+        // METHOD 1
+        // descriptionContains
+        //
+        // Handles content-desc such as:
+        //
+        // "1, Thursday, October 1, 2026"
+        //
+        // or
+        //
+        // "1, Thursday, October 1, 2026\nSelected"
+        // ---------------------------------------------------------
+
+        try {
+
+            By dateContainsLocator =
+                    AppiumBy.androidUIAutomator(
+                            "new UiSelector().descriptionContains(\""
+                                    + escapeForUiAutomator(dateText)
+                                    + "\")"
+                    );
+
+            List<WebElement> dates =
+                    driver.findElements(dateContainsLocator);
+
+            for (WebElement date : dates) {
+
+                try {
+
+                    if (date.isDisplayed()
+                            && date.isEnabled()) {
+
+                        String contentDesc =
+                                date.getAttribute("content-desc");
+
+                        ExtentTestListener.logStep(
+                                "Calendar date found : "
+                                        + contentDesc);
+
+                        // If element itself is clickable
+                        if ("true".equals(
+                                date.getAttribute("clickable"))) {
+
+                            date.click();
+
+                            return date;
+                        }
+
+                        // Otherwise try clicking the element
+                        // directly
+                        date.click();
+
+                        return date;
+
+                    }
+
+                } catch (Exception ignored) {
+                }
+            }
+
+        } catch (Exception ignored) {
+        }
+
+        // ---------------------------------------------------------
+        // METHOD 2
+        // XPath contains content-desc
+        // ---------------------------------------------------------
+
+        try {
+
+            By xpathLocator =
+                    AppiumBy.xpath(
+                            "//*[contains(@content-desc,'"
+                                    + dateText
+                                    + "')]"
+                    );
+
+            List<WebElement> dates =
+                    driver.findElements(xpathLocator);
+
+            for (WebElement date : dates) {
+
+                try {
+
+                    if (!date.isDisplayed()) {
+                        continue;
+                    }
+
+                    String contentDesc =
+                            date.getAttribute("content-desc");
+
+                    ExtentTestListener.logStep(
+                            "Calendar XPath date found : "
+                                    + contentDesc);
+
+                    // Direct click
+                    try {
+
+                        date.click();
+
+                        return date;
+
+                    } catch (Exception ignored) {
+                    }
+
+                    // -------------------------------------------------
+                    // METHOD 3
+                    // Click clickable parent
+                    // -------------------------------------------------
+
+                    WebElement clickableParent =
+                            date.findElement(
+                                    AppiumBy.xpath(
+                                            "./ancestor::*[@clickable='true'][1]"
+                                    )
+                            );
+
+                    if (clickableParent.isDisplayed()
+                            && clickableParent.isEnabled()) {
+
+                        clickableParent.click();
+
+                        return clickableParent;
+                    }
+
+                } catch (Exception ignored) {
+                }
+            }
+
+        } catch (Exception ignored) {
+        }
+
+        // ---------------------------------------------------------
+        // METHOD 4
+        // Find text and click clickable ancestor
+        // ---------------------------------------------------------
+
+        try {
+
+            By textLocator =
+                    AppiumBy.xpath(
+                            "//*[contains(@text,'"
+                                    + dateText
+                                    + "') "
+                                    + "or contains(@content-desc,'"
+                                    + dateText
+                                    + "')]"
+                    );
+
+            List<WebElement> elements =
+                    driver.findElements(textLocator);
+
+            for (WebElement element : elements) {
+
+                try {
+
+                    if (!element.isDisplayed()) {
+                        continue;
+                    }
+
+                    try {
+
+                        element.click();
+
+                        return element;
+
+                    } catch (Exception ignored) {
+                    }
+
+                    WebElement parent =
+                            element.findElement(
+                                    AppiumBy.xpath(
+                                            "./ancestor::*[@clickable='true'][1]"
+                                    )
+                            );
+
+                    parent.click();
+
+                    return parent;
+
+                } catch (Exception ignored) {
+                }
+            }
+
+        } catch (Exception ignored) {
+        }
+
+        return null;
+    }
+
+
+    // =============================================================
+    // ESCAPE STRING FOR UIAUTOMATOR
+    // =============================================================
+
+    private String escapeForUiAutomator(String text) {
+
+        return text
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"");
+    }
+
+
+    // =============================================================
+    // SHORT WAIT
+    // =============================================================
+
+    private void waitForShortDuration(long milliseconds) {
+
+        try {
+
+            Thread.sleep(milliseconds);
+
+        } catch (InterruptedException e) {
+
+            Thread.currentThread().interrupt();
+        }
     }
 }

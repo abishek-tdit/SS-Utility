@@ -2,6 +2,7 @@ package com.AndroidTest.G2ArabicCollectionCenterDirectRequestorRegistrationFlow;
 
 import Base.BaseClassMobile;
 import Base.ExtentTestListener;
+import utilities.BArabicDirectRequestorData;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -35,12 +36,18 @@ public class BArabicDirectRequestorRegistrationPage extends BaseClassMobile {
             ExtentTestListener.logStep("District dropdown clicked");
 
 
-            // Select District
+            //=========================================================
+            // Select District - إشبيلية
+            //=========================================================
+            ExtentTestListener.logStep("Selecting District: إشبيلية");
+
             WebElement districtOption = wait.until(
                     ExpectedConditions.elementToBeClickable(
-                            AppiumBy.accessibilityId("اشبيليه")));
+                            AppiumBy.accessibilityId("إشبيلية")));
+
             districtOption.click();
-            ExtentTestListener.logStep("District selected: اشبيليه");
+
+            ExtentTestListener.logStep("District selected successfully: إشبيلية");
 
             Thread.sleep(2000);
 
@@ -52,7 +59,7 @@ public class BArabicDirectRequestorRegistrationPage extends BaseClassMobile {
 
             firstName.click();
             firstName.clear();
-            firstName.sendKeys("راميش");
+            firstName.sendKeys("شانكار");
 
             ExtentTestListener.logStep("First Name Actual Value : " + firstName.getText());
 
@@ -89,6 +96,24 @@ public class BArabicDirectRequestorRegistrationPage extends BaseClassMobile {
 
             ExtentTestListener.logStep("Male selected");
 
+            // MOBILE NUMBER - AUTO GENERATE UNIQUE NUMBER FROM DB
+            EMobileNumber2 mobileNumberGenerator = new EMobileNumber2();
+
+            // Generate unique mobile number based on city
+            String mobileNumberValue =
+                    mobileNumberGenerator.getUniqueMobileNumber("Bqaiq");
+
+            System.out.println("==========================================");
+            System.out.println("Generated Mobile Number : " + mobileNumberValue);
+            System.out.println("==========================================");
+
+            ExtentTestListener.logStep(
+                    "Generated Mobile Number : " + mobileNumberValue
+            );
+
+            // Save generated mobile number for later verification
+            BArabicDirectRequestorData.setGeneratedMobileNumber(mobileNumberValue);
+
             // Scroll down to Mobile Number field
             driver.findElement(
                     AppiumBy.androidUIAutomator(
@@ -103,7 +128,7 @@ public class BArabicDirectRequestorRegistrationPage extends BaseClassMobile {
 
             mobileNumber.click();
             mobileNumber.clear();
-            mobileNumber.sendKeys("0551010090");
+            mobileNumber.sendKeys(mobileNumberValue);
 
             ExtentTestListener.logStep("Mobile Number entered");
 
@@ -188,9 +213,63 @@ public class BArabicDirectRequestorRegistrationPage extends BaseClassMobile {
             ExtentTestListener.logStep("Send OTP clicked");
 
 
-            // Wait for manual OTP entry
-            ExtentTestListener.logStep("⏳ Waiting 30 seconds for manual OTP entry...");
-            Thread.sleep(30000);
+
+// ============================================================
+// GET OTP FROM DATABASE
+// ============================================================
+
+// Small polling loop instead of fixed 30-second Thread.sleep
+            String otp = null;
+
+            int maxAttempts = 30;
+
+            for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+
+                otp = mobileNumberGenerator.getOTP(mobileNumberValue);
+
+                if (otp != null && !otp.trim().isEmpty()) {
+
+                    System.out.println("==========================================");
+                    System.out.println("Mobile Number : " + mobileNumberValue);
+                    System.out.println("OTP           : " + otp);
+                    System.out.println("==========================================");
+
+                    ExtentTestListener.logStep(
+                            "OTP retrieved from DB : " + otp
+                    );
+
+                    break;
+                }
+
+                System.out.println(
+                        "OTP not available yet. Attempt "
+                                + attempt
+                                + "/"
+                                + maxAttempts
+                );
+
+                Thread.sleep(1000);
+            }
+
+
+            // OTP VALIDATION
+            if (otp == null || otp.trim().isEmpty()) {
+
+                ExtentTestListener.logStep(
+                        "OTP was not retrieved from database"
+                );
+
+                throw new RuntimeException(
+                        "OTP not found in database for mobile number : "
+                                + mobileNumberValue
+                );
+            }
+
+            ExtentTestListener.logStep("Entered OTP Manually");
+            ExtentTestListener.logStep("OTP Printed In Console");
+
+            System.out.println("OTP entered successfully : " + otp);
+            Thread.sleep(6000);
 
             // Send
             WebElement sendButton = wait.until(

@@ -37,25 +37,21 @@ public class CPhotoUploadPage extends BaseClassMobile {
         gallery.click();
         ExtentTestListener.logStep("Gallery Clicked");
 
+        // Manual Image Selection
+        ExtentTestListener.logStep("Please select image manually...");
 
-        // Wait for Manual Photo Selection
-        ExtentTestListener.logStep("Please select the photo manually.");
-        ExtentTestListener.logStep("Waiting time 10 sec...");
-        Thread.sleep(10000);
-
-
-        // Click Done Button
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-
-        WebElement doneBtn = wait.until(
+        // Wait until Done button is available after image selection
+        WebElement doneButton = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         AppiumBy.androidUIAutomator(
-                                "new UiSelector().className(\"android.widget.Button\").instance(3)")
-                ));
+                                "new UiSelector().text(\"Done\")"
+                        )
+                )
+        );
 
-        doneBtn.click();
+        doneButton.click();
 
-        ExtentTestListener.logStep("✅ Done Button Clicked");
+        ExtentTestListener.logStep("Done button clicked after image selection");
 
 
         // Click OK Popup

@@ -2,37 +2,24 @@ package Testcase;
 
 import Base.BaseClassMobile;
 import Base.ExtentTestListener;
-import com.AndroidTest.MCollectorSupervisorNotificationValidationFlow.ALoginPage;
-import com.AndroidTest.MCollectorSupervisorNotificationValidationFlow.BNotificationPage;
+import com.AndroidTest.MCollectorSupervisorNotificationValidationFlow.ANotificationPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class MCollectorSupervisorNotificationValidationFlowTest extends BaseClassMobile {
+public class MCollectorSupervisorNotificationValidationFlowTest
+        extends BaseClassMobile {
 
-    @Test(priority = 3)
+    @Test(priority = 23)
     public void SupervisorNotificationFlowTest() throws Exception {
 
-        //Charlesind     : 0512345600
-
-        //Login:
-        ALoginPage loginPage = new ALoginPage();
-        loginPage.login("0512345600",
-                        "Admin@194");
-
-        //Notification:
-        BNotificationPage notificationPage = new BNotificationPage(driver);
+        // Notification Page
+        ANotificationPage notificationPage = new ANotificationPage(driver);
         notificationPage.clickNotificationIcon();
 
         Assert.assertTrue(notificationPage.isNotificationScreenDisplayed(),
-                "Notification Screen is NOT displayed.");
-
+                "Notification screen is not displayed.");
         notificationPage.validateAllNotifications();
-        driver.navigate().back();
 
-//        //Logout Supervisor:
-//        CLogoutPage logout = new CLogoutPage();
-//        logout.logoutSupervisor();
-
-        ExtentTestListener.logStep("Supervisor Notification Validation Flow Completed Successfully");
+        ExtentTestListener.logStep("Collection Center Notification Flow Completed Successfully.");
     }
 }

@@ -10,36 +10,40 @@ public class A1RequestorOrderPlacingFlowTest extends BaseClassMobile {
     @Test(priority = 1)
     public void smartSortOrderFlow() throws Exception {
 
-        //=========================================================
-        // Launch SmartSort App
-        //=========================================================
+        // =========================================================
+        // LAUNCH SMART SORT APP
+        // =========================================================
         driver.activateApp("com.abqaiq.smartsort");
         ExtentTestListener.logStep("Smart Sort App Launched Successfully");
-        Thread.sleep(5000);
 
-        // Login
-        ALoginPage loginPage = new ALoginPage(driver);
-        loginPage.login(
-                "0500000055",
-                "Admin@194"
-        );
+//        //LOGIN
+//        ALoginPage loginPage = new ALoginPage(driver);
+//        loginPage.login("0500000555",
+//                        "Admin@194");
 
-        // Location
+        // SELECT LOCATION
         BLocationPage locationPage = new BLocationPage(driver);
         locationPage.selectLocation();
 
-        // Door Pickup
+        // DOORSTEP PICKUP
         CDoorPickupPage pickupPage = new CDoorPickupPage(driver);
-        pickupPage.selectPickup();
+        pickupPage.selectDoorstepPickupFlow();
 
-        // Slot
-        DSlotPage slotPage = new DSlotPage(driver);
-        slotPage.selectSlot();
+//        // ADDRESS
+//        DAddressPage addressPage =new DAddressPage(driver);
+//        addressPage.updateAddressFromSavedAddress();
 
-        // Save Order Number
-        ESaveOrderNumberForCancel saveOrder = new ESaveOrderNumberForCancel(driver);
+        // SLOT + PICKUP INSTRUCTIONS + CONFIRM ORDER + OK
+        ESlotPage slotPage = new ESlotPage();
+        slotPage.selectMaterialCategory();
+        slotPage.clickFirstAvailableSlot();
+        slotPage.clickConfirmOrder();
+        slotPage.clickOKPopup();
+
+        // SAVE ORDER NUMBER
+        FSaveOrderNumberForCancel saveOrder = new FSaveOrderNumberForCancel(driver);
         saveOrder.saveRecentlyPlacedOrderNumber();
 
-        ExtentTestListener.logStep("Smart Sort Flow Completed");
+        ExtentTestListener.logStep("Smart Sort Order Placing Flow Completed Successfully");
     }
 }

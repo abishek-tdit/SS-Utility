@@ -2,36 +2,28 @@ package Testcase;
 
 import Base.BaseClassMobile;
 import Base.ExtentTestListener;
-import com.AndroidTest.N2SupervisorSmartBotRaiseTicketManagementFlow.BSmartBotPage;
-import com.AndroidTest.N2SupervisorSmartBotRaiseTicketManagementFlow.CRaiseSupportTicketPage;
-import com.AndroidTest.N2SupervisorSmartBotRaiseTicketManagementFlow.DTicketHistoryPage;
+import com.AndroidTest.N2SupervisorSmartBotRaiseTicketManagementFlow.ASmartBotPage;
+import com.AndroidTest.N2SupervisorSmartBotRaiseTicketManagementFlow.BRaiseSupportTicketPage;
+import com.AndroidTest.N2SupervisorSmartBotRaiseTicketManagementFlow.CTicketHistoryPage;
 import org.testng.annotations.Test;
 
 public class N2SupervisorSmartBotRaiseTicketManagementFlowTest extends BaseClassMobile {
 
-    @Test(priority = 2)
+    @Test(priority = 25)
     public void supervisorSmartBotRaiseTicketManagementFlow() throws InterruptedException {
 
-        //Charlesind     : 0512345600
-
-        //Login:
-//        ASupervisorLoginPage loginPage = new ASupervisorLoginPage();
-//        loginPage.login(
-//                "0512345600",
-//                "Admin@194");
-
         //Open SmartBot:
-        BSmartBotPage smartBotPage = new BSmartBotPage();
+        ASmartBotPage smartBotPage = new ASmartBotPage();
         smartBotPage.openSmartBot();
 
         //Raise Support Ticket:
-        CRaiseSupportTicketPage raiseSupportTicketPage = new CRaiseSupportTicketPage();
+        BRaiseSupportTicketPage raiseSupportTicketPage = new BRaiseSupportTicketPage();
         raiseSupportTicketPage.raiseSupportTicket();
 
         //List of Tickets:
-        DTicketHistoryPage TicketHistory = new DTicketHistoryPage();
+        CTicketHistoryPage TicketHistory = new CTicketHistoryPage();
         TicketHistory.TicketHistory();
 
-        ExtentTestListener.logStep("========== Supervisor SmartBot Raise Ticket Management Flow Completed Successfully ==========");
+        ExtentTestListener.logStep("Supervisor SmartBot Raise Ticket Management Flow Completed Successfully");
     }
 }
